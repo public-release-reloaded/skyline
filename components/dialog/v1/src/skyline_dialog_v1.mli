@@ -26,7 +26,7 @@ end
 
 (** Render a modal unconditionally (allowing callers to decide when the modal is open).
 
-    [close] is an effect that should stop displaying this modal.
+    [close] is an effect_ that should stop displaying this modal.
 
     Note that the modal might also be dismissed by the users in some way, e.g. by pressing
     [Esc].
@@ -46,27 +46,27 @@ val component
   -> ?position:Position.t Bonsai.t
   -> ?padding:Css_gen.Length.t Bonsai.t
   -> ?restore_focus_on_close:Restore_focus_on_close.t Bonsai.t
-  -> (local_ Bonsai.graph -> Vdom.Node.t Bonsai.t)
+  -> (Bonsai.graph -> Vdom.Node.t Bonsai.t)
   -> close:unit Effect.t Bonsai.t
-  -> local_ Bonsai.graph
+  -> Bonsai.graph
   -> unit
 
-(** Render a modal view that can be opened by running the returned effect, and closed by
-    running the [close] effect supplied to the modal contents. *)
-val effect
+(** Render a modal view that can be opened by running the returned effect_, and closed by
+    running the [close] effect_ supplied to the modal contents. *)
+val effect_
   :  ?state:bool Bonsai.t * (bool -> unit Effect.t) Bonsai.t
   -> ?position:Position.t Bonsai.t
   -> ?padding:Css_gen.Length.t Bonsai.t
   -> ?close_on_click_outside:bool Bonsai.t
   -> ?close_on_esc:bool Bonsai.t
   -> ?restore_focus_on_close:Restore_focus_on_close.t Bonsai.t
-  -> (close:unit Effect.t Bonsai.t -> local_ Bonsai.graph -> Vdom.Node.t Bonsai.t)
-  -> local_ Bonsai.graph
+  -> (close:unit Effect.t Bonsai.t -> Bonsai.graph -> Vdom.Node.t Bonsai.t)
+  -> Bonsai.graph
   -> unit Effect.t Bonsai.t
 
 (** Render an alert dialog with the given title and message. *)
 val alert
-  :  local_ Bonsai.graph
+  :  Bonsai.graph
   -> (?intent:Skyline_theme_v1.Color.t
       -> ?button_label:string
       -> title:string
@@ -77,7 +77,7 @@ val alert
 (** Render a confirm dialog. If the user dismissed the dialog this returns [false],
     otherwise this returns [true]. *)
 val confirm
-  :  local_ Bonsai.graph
+  :  Bonsai.graph
   -> (?intent:Skyline_theme_v1.Color.t
       -> ?cancel_label:string
       -> ?confirm_label:string

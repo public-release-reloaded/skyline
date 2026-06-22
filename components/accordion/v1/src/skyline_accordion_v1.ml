@@ -212,10 +212,10 @@ let component
   ?test_selector
   ?expanded
   ?(sticky_title = Bonsai.return false)
-  ?(detail = fun ~expanded:_ (local_ _graph) -> Bonsai.return Vdom.Node.none)
+  ?(detail = fun ~expanded:_ (_graph) -> Bonsai.return Vdom.Node.none)
   ~label
   contents
-  (local_ graph)
+  (graph)
   =
   let test_selector = Bonsai.transpose_opt test_selector in
   let expanded, set_expanded =

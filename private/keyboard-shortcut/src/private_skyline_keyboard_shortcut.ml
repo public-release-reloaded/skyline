@@ -24,7 +24,7 @@ module Modifier = struct
     | `Shift -> "Shift"
   ;;
 
-  include functor Comparable.Make_plain
+  include Comparable.Make_plain (struct type nonrec t = t [@@deriving compare, sexp_of] end)
 end
 
 module Key = struct
@@ -232,7 +232,7 @@ module Key = struct
     | `Space -> key Space
   ;;
 
-  include functor Comparable.Make_plain
+  include Comparable.Make_plain (struct type nonrec t = t [@@deriving compare, sexp_of] end)
 end
 
 let install_manual_listener component graph =
@@ -246,9 +246,9 @@ let install_manual_listener component graph =
   dispatch_keyboard_event, vdom
 ;;
 
-let install_listener ~mode inside (local_ graph) = install_listener ~mode inside graph
+let install_listener ~mode inside (graph) = install_listener ~mode inside graph
 
-let register_shortcut ~effect ~modifier ~key (local_ graph) =
+let register_shortcut ~effect_ ~modifier ~key (graph) =
   let modifiers =
     let%arr modifier in
     match modifier with
@@ -260,7 +260,7 @@ let register_shortcut ~effect ~modifier ~key (local_ graph) =
     let%arr key and modifiers in
     Key.to_keystroke key ~modifiers
   in
-  register keystroke ~effect graph;
+  register keystroke ~effect_ graph;
   match%arr hint_status graph with
   | Hint_status.Hide -> Modifier_status.Idle
   | Show -> Show_indicator

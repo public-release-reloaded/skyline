@@ -1,7 +1,7 @@
 open! Core
 open! Bonsai_web
 
-let component (local_ _graph) =
+let component (_graph) =
   let module Colors = Tailwind_colors in
   let open Private_skyline_utility_classes in
   Bonsai.return

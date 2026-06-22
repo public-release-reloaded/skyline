@@ -69,7 +69,7 @@ module Controller : sig
     :  (module Comparable.S_plain with type t = 'a)
     -> state:'a Bonsai.t * ('a -> unit Effect.t) Bonsai.t
     -> options:'a Select_options.t Bonsai.t
-    -> Bonsai.graph @ local
+    -> Bonsai.graph
     -> 'a t Bonsai.t
 end
 
@@ -105,7 +105,7 @@ module Optional : sig
       :  (module Comparable.S_plain with type t = 'a)
       -> state:'a option Bonsai.t * ('a option -> unit Effect.t) Bonsai.t
       -> options:'a option Select_options.t Bonsai.t
-      -> Bonsai.graph @ local
+      -> Bonsai.graph
       -> 'a t Bonsai.t
   end
 

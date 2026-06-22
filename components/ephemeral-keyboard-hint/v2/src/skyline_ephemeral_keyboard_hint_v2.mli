@@ -28,7 +28,7 @@ open! Bonsai_web
       let hint_attr, register =
         Skyline_ephemeral_keyboard_hint_v2.attr (Keystroke.create' ~ctrl:() KeyK)
       in
-      register ~effect:(Bonsai.return my_effect) graph;
+      register ~effect_:(Bonsai.return my_effect) graph;
       {%html|
         <Skyline_button_v2.view %{hint_attr} ~on_click:%{my_effect}>
           Do something
@@ -64,7 +64,7 @@ end
       let hint_attr, register =
         Skyline_ephemeral_keyboard_hint_v2.attr (Keystroke.create' ~ctrl:() KeyS)
       in
-      register ~effect:(Bonsai.return save_effect) graph;
+      register ~effect_:(Bonsai.return save_effect) graph;
       {%html|
         <Skyline_button_v2.view %{hint_attr} ~on_click:%{save_effect}>
           Save
@@ -79,8 +79,8 @@ val attr
   -> Vdom_keyboard.Keystroke.t
   -> Vdom.Attr.t
      * (?prevent_default:bool Bonsai.t
-        -> effect:unit Effect.t Bonsai.t
-        -> Bonsai.graph @ local
+        -> effect_:unit Effect.t Bonsai.t
+        -> Bonsai.graph
         -> unit)
 
 (** [attr'] is like [attr], but only returns the visual hint attribute without a

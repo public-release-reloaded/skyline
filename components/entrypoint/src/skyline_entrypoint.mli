@@ -18,14 +18,14 @@ val install
   -> ?toast_position:[ `Bottom_left | `Bottom_right | `Top_left | `Top_right ] Bonsai.t
   -> ?theme:Skyline_theme_v1.Style.t Bonsai.t
   -> ?accent:Skyline_theme_v1.Accent.t Bonsai.t
-  -> (local_ Bonsai.graph -> Vdom.Node.t Bonsai.t)
-  -> (local_ Bonsai.graph -> Vdom.Node.t Bonsai.t)
+  -> (Bonsai.graph -> Vdom.Node.t Bonsai.t)
+  -> (Bonsai.graph -> Vdom.Node.t Bonsai.t)
 
 (** Provides the theme that best matches the user's browser settings. *)
 val infer_theme_from_system : local_ Bonsai.graph -> Skyline_theme_v1.Style.t Bonsai.t
 
 (** The currently installed Skyline theme. *)
-val theme : local_ Bonsai.graph -> Skyline_theme_v1.Style.t Bonsai.t
+val theme : Bonsai.graph -> Skyline_theme_v1.Style.t Bonsai.t
 
 (** The currently installed Skyline accent color. *)
-val accent : local_ Bonsai.graph -> Skyline_theme_v1.Accent.t Bonsai.t
+val accent : Bonsai.graph -> Skyline_theme_v1.Accent.t Bonsai.t

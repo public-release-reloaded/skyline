@@ -12,7 +12,7 @@ type t =
   ; action : Action.t -> unit Bonsai.Effect.t
   }
 
-let component (local_ graph) =
+let component (graph) =
   let apply_action (_ : _ Bonsai.Apply_action_context.t) model = function
     | Action.Prepend e -> e :: model
     | Clear -> []
@@ -24,8 +24,8 @@ let component (local_ graph) =
 
 let collect { action; _ } error = action (Prepend error)
 
-let handle { action; _ } effect =
-  match%bind.Bonsai.Effect effect with
+let handle { action; _ } effect_ =
+  match%bind.Bonsai.Effect effect_ with
   | Ok () -> Bonsai.Effect.return ()
   | Error error -> action (Prepend error)
 ;;

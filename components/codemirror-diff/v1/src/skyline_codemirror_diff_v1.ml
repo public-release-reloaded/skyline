@@ -507,7 +507,7 @@ let make_segments_field ~segment_fn ?report_error () =
        | Some report_error ->
          Bonsai.Effect.Expert.handle
            (report_error (Or_error.of_exn exn))
-           ~on_exn:(fun exn -> Exn.reraise exn "Unhandled exception raised in effect"));
+           ~on_exn:(fun exn -> Exn.reraise exn "Unhandled exception raised in effect_"));
       None
   in
   Codemirror.State.State_field.define

@@ -244,7 +244,7 @@ module Numeric = struct
 
     let value t = t.value
 
-    let create (type a) (module M : Stringable.S with type t = a) ?state (local_ graph) =
+    let create (type a) (module M : Stringable.S with type t = a) ?state (graph) =
       let to_string = Option.value_map ~default:"" ~f:M.to_string in
       let equal_parsed a b = String.equal (to_string a) (to_string b) in
       let raw, set_raw = Bonsai.state "" graph in

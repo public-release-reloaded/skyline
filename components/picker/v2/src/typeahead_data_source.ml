@@ -2,7 +2,7 @@ open! Core
 open! Private_skyline_prelude
 
 type 'a t =
-  query_for_suggestions:string Bonsai.t -> local_ Bonsai.graph -> 'a list Bonsai.t
+  query_for_suggestions:string Bonsai.t -> Bonsai.graph -> 'a list Bonsai.t
 
 let default_worker_threshold = 10_000
 
@@ -63,7 +63,7 @@ let create_from_rpc ?on_error ~fetch () : 'a t =
         String.equal query_for_suggestions query_for_suggestions'
         && phys_equal fetch fetch')
       ~wait:Time_ns.Span.zero
-      ~effect:
+      ~effect_:
         (Bonsai.return (fun (query, fetch, on_error) ->
            let%bind.Effect result = fetch query in
            let%bind.Effect () =

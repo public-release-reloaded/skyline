@@ -542,7 +542,7 @@ module Expert = struct
     ?(focus_on_activate = return false)
     items
     ~close
-    (graph @ local)
+    (graph)
     =
     let%sub { wrapper_attrs; items } = items in
     let items =

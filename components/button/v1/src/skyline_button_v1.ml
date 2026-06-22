@@ -429,7 +429,7 @@ let compact_impl
   Vdom.Node.div ~attrs [ button; dropdown ]
 ;;
 
-let maybe_confirm_guard ~confirm ~on_click (local_ graph) =
+let maybe_confirm_guard ~confirm ~on_click (graph) =
   match%sub confirm with
   | false ->
     let%arr on_click in
@@ -774,7 +774,7 @@ let with_error_common
   impl
   ~on_click
   label
-  (local_ graph)
+  (graph)
   =
   let error_handler = Skyline_errors_v1.component graph in
   let error_notification =
@@ -793,8 +793,8 @@ let with_error_common
   let dropdown =
     let%arr error_handler and error_notification and dropdown in
     List.map dropdown ~f:(fun item ->
-      Skyline_context_menu_v1.Item.Expert.map_actions item ~f:(fun effect ->
-        effect |> error_notification |> Skyline_errors_v1.handle error_handler))
+      Skyline_context_menu_v1.Item.Expert.map_actions item ~f:(fun effect_ ->
+        effect_ |> error_notification |> Skyline_errors_v1.handle error_handler))
   in
   let%sub label, intent, icon, tooltip =
     let%arr error_handler
@@ -842,7 +842,7 @@ let with_error
   ?icon
   ~on_click
   label
-  (local_ graph)
+  (graph)
   =
   with_error_common
     ?test_selector
@@ -876,7 +876,7 @@ let with_error_compact
   ?icon
   ~on_click
   label
-  (local_ graph)
+  (graph)
   =
   with_error_common
     ?test_selector

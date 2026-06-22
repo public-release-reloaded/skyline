@@ -12,7 +12,7 @@ val component
   -> ?disabled:bool Bonsai.t
   -> ?intent:Skyline_theme_v1.Color.t Bonsai.t
   -> ?label:string Bonsai.t
-  -> Bonsai.graph @ local
+  -> Bonsai.graph
   -> bool Skyline_input_v1.t Bonsai.t
 
 include Skyline_input_v1.S with type 'a t := 'a t

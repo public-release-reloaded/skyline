@@ -148,7 +148,7 @@ module Controller = struct
     ; get_item_state : 'a -> bool * unit Effect.t
     }
 
-  let make ~state:(selected, set_selected) ~equal (local_ graph) =
+  let make ~state:(selected, set_selected) ~equal (graph) =
     let group = Bonsai.path_id graph in
     let%arr selected and set_selected and group in
     let get_item_state value = equal value selected, set_selected value in

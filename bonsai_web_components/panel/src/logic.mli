@@ -46,7 +46,7 @@ val create
   -> equal:('a -> 'a -> bool)
   -> sexp_of:('a -> Sexp.t)
   -> config:'a Bonsai_web_panel_config.t Bonsai.t
-  -> local_ Bonsai.graph
+  -> Bonsai.graph
   -> 'a t Bonsai.t
 
 module Child_sizes : sig

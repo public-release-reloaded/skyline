@@ -131,10 +131,10 @@ let attr' ?(position = Position.Bottom) keystroke =
 
 let attr ?(position = Position.Bottom) keystroke =
   let hint_attr = attr' ~position keystroke in
-  let register ?prevent_default ~effect (local_ graph) =
+  let register ?prevent_default ~effect_ (graph) =
     Bonsai_web_keyboard_shortcut.register
       ?prevent_default
-      ~effect
+      ~effect_
       (Bonsai.return keystroke)
       graph
   in

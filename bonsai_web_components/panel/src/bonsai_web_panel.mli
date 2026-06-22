@@ -25,16 +25,16 @@ val component
   -> ?open_config_editor:
        (update:('a -> unit Effect.t) Bonsai.t
         -> 'a Bonsai.t
-        -> local_ Bonsai.graph
+        -> Bonsai.graph
         -> A.t Bonsai.t)
   -> ?custom_header:
        (collapsed:Logic.Direction.t option Bonsai.t
         -> 'a Bonsai.t
-        -> local_ Bonsai.graph
+        -> Bonsai.graph
         -> N.t Bonsai.t)
   -> logic:'a Logic.t Bonsai.t
   -> content:'a Ui.Content.t
-  -> local_ Bonsai.graph
+  -> Bonsai.graph
   -> N.t Bonsai.t
 
 (** [layout_options_component] gives you a component that allows users to edit a
@@ -49,7 +49,7 @@ val component
     @param style_config The non-functional style of the Layout_options.
     @param open_config_editor
       If set, a button will be rendered for editing content config, which will run
-      [open_config_editor] on click. The returned effect could open a modal / popover for
+      [open_config_editor] on click. The returned effect_ could open a modal / popover for
       editing the selected [config], or set some state that controls an external editing
       component.
     @param logic A [Logic.t] that holds the state for the panel and how to change it. *)
@@ -59,8 +59,8 @@ val layout_options_component
   -> ?open_config_editor:
        (update:('a -> unit Effect.t) Bonsai.t
         -> 'a Bonsai.t
-        -> local_ Bonsai.graph
+        -> Bonsai.graph
         -> unit Effect.t Bonsai.t)
   -> logic:'a Logic.t Bonsai.t
-  -> local_ Bonsai.graph
+  -> Bonsai.graph
   -> N.t Bonsai.t

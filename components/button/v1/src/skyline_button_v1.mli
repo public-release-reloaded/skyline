@@ -30,7 +30,7 @@ val regular
   -> ?icon:Codicons.t Bonsai.t
   -> on_click:unit Effect.t Bonsai.t
   -> string Bonsai.t
-  -> Bonsai.graph @ local
+  -> Bonsai.graph
   -> Vdom.Node.t Bonsai.t
 
 (** A stateless version of the [regular] button component. This can be useful if having
@@ -70,7 +70,7 @@ val compact
   -> ?icon:Codicons.t Bonsai.t
   -> on_click:unit Effect.t Bonsai.t
   -> string Bonsai.t
-  -> Bonsai.graph @ local
+  -> Bonsai.graph
   -> Vdom.Node.t Bonsai.t
 
 (** A stateless version of the [compact] button component. This can be useful if having
@@ -105,7 +105,7 @@ val icon
   -> ?tooltip:string Bonsai.t
   -> on_click:unit Effect.t Bonsai.t
   -> Codicons.t Bonsai.t
-  -> Bonsai.graph @ local
+  -> Bonsai.graph
   -> Vdom.Node.t Bonsai.t
 
 (** A stateless version of the [icon'] button component. This can be useful if having
@@ -156,7 +156,7 @@ val with_error
   -> ?icon:Codicons.t Bonsai.t
   -> on_click:unit Or_error.t Effect.t Bonsai.t
   -> string Bonsai.t
-  -> Bonsai.graph @ local
+  -> Bonsai.graph
   -> Vdom.Node.t Bonsai.t
 
 (** [with_error_compact] is the same as [with_error] (including all the caveats!) but uses
@@ -175,5 +175,5 @@ val with_error_compact
   -> ?icon:Codicons.t Bonsai.t
   -> on_click:unit Or_error.t Effect.t Bonsai.t
   -> string Bonsai.t
-  -> Bonsai.graph @ local
+  -> Bonsai.graph
   -> Vdom.Node.t Bonsai.t

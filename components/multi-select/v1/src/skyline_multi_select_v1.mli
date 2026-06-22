@@ -25,7 +25,7 @@ val component
   -> to_string:('a -> string) Bonsai.t
   -> placeholder:string Bonsai.t
   -> 'a list Bonsai.t
-  -> Bonsai.graph @ local
+  -> Bonsai.graph
   -> 'a t Bonsai.t
 
 (** The text input element that can be renderd in the UI. *)

@@ -146,7 +146,7 @@ val link'
   -> Vdom.Node.t list
   -> Vdom.Node.t
 
-(** A link rendered as an HTML [<a/>] tag that performs an effect instead of having an
+(** A link rendered as an HTML [<a/>] tag that performs an effect_ instead of having an
     href *)
 val link_with_effect
   :  ?attrs:Vdom.Attr.t list

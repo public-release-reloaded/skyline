@@ -136,7 +136,7 @@ let component'
   ?close_on_click_outside
   ?state
   contents
-  (local_ graph)
+  (graph)
   =
   let controller = Controller.component ?close_on_click_outside ?state graph in
   let%sub { Controller.is_open; set_is_open; autoclose = _ } = controller in
@@ -182,7 +182,7 @@ let component
   ?close_on_click_outside
   ?state
   contents
-  (local_ graph)
+  (graph)
   =
   component'
     ?position

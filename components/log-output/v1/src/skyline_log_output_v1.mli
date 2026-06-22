@@ -8,5 +8,5 @@ val component
   -> ?initial_line_wrap:bool (** Default: false *)
   -> ?max_height:[ `Px of int ] option (** Default: Some (`Px 400) *)
   -> string Bonsai.t
-  -> Bonsai.graph @ local
+  -> Bonsai.graph
   -> Vdom.Node.t Bonsai.t

@@ -9,7 +9,7 @@ type 'key t =
   }
 [@@deriving fields ~getters]
 
-let create (type key cmp) ((module Key) : (key, cmp) Comparator.Module.t) (local_ graph) =
+let create (type key cmp) ((module Key) : (key, cmp) Comparator.Module.t) (graph) =
   let hook_id =
     Bonsai.Expert.thunk
       ~f:(fun () -> Type_equal.Id.create ~name:"keyed-dom-ref" sexp_of_opaque)

@@ -220,7 +220,7 @@ module Controlled = struct
     |}
   ;;
 
-  let make_grouped_state ?initial_open ~equal (graph @ local) =
+  let make_grouped_state ?initial_open ~equal (graph) =
     let open_id, set_open_id = Bonsai.state initial_open graph in
     fun id ->
       let open_state =

@@ -16,7 +16,7 @@ val component
   -> ?disabled:bool Bonsai.t
   -> to_string:('a -> string)
   -> 'a Nonempty_list.t Bonsai.t
-  -> Bonsai.graph @ local
+  -> Bonsai.graph
   -> 'a t Bonsai.t
 
 (** The input elements view that can be rendered in a UI. *)

@@ -35,7 +35,7 @@ module Style_config : sig
 end
 
 module Content : sig
-  type 'a t = 'a Bonsai.t -> local_ Bonsai.graph -> Node.t Bonsai.t
+  type 'a t = 'a Bonsai.t -> Bonsai.graph -> Node.t Bonsai.t
 end
 
 (** Create a panel using a [Config.t].
@@ -52,15 +52,15 @@ val component
   :  ?open_config_editor:
        (update:('a -> unit Effect.t) Bonsai.t
         -> 'a Bonsai.t
-        -> local_ Bonsai.graph
+        -> Bonsai.graph
         -> A.t Bonsai.t)
   -> ?custom_header:
        (collapsed:Logic.Direction.t option Bonsai.t
         -> 'a Bonsai.t
-        -> local_ Bonsai.graph
+        -> Bonsai.graph
         -> N.t Bonsai.t)
   -> style_config:Style_config.t Bonsai.t
   -> logic:'a Logic.t Bonsai.t
   -> content:'a Content.t
-  -> local_ Bonsai.graph
+  -> Bonsai.graph
   -> Node.t Bonsai.t

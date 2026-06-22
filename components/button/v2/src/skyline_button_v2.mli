@@ -44,11 +44,11 @@ module Loading : sig
   (** State used to show a loading indicator while [on_click] effects are in progress.
 
       Note: if a single [Loading_state] is passed to multiple buttons, they will all
-      display a loading state as long as one of them has an effect in progress. *)
+      display a loading state as long as one of them has an effect_ in progress. *)
   module Loading_state : sig
     type t
 
-    val component : Bonsai.graph @ local -> t Bonsai.t
+    val component : Bonsai.graph -> t Bonsai.t
   end
 
   type t =
@@ -56,10 +56,10 @@ module Loading : sig
     | No
     | While_effect_in_progress of Loading_state.t
     (** [While_effect_in_progress state] wraps [on_click] so the button shows a loading
-        indicator while the click effect is in progress. *)
+        indicator while the click effect_ is in progress. *)
 
   (** Helper to produce a [While_effect_in_progress] with the initialized state. *)
-  val while_effect_in_progress : Bonsai.graph @ local -> t Bonsai.t
+  val while_effect_in_progress : Bonsai.graph -> t Bonsai.t
 end
 
 (** HTML [type] attribute for the underlying [<button/>] element.
@@ -150,7 +150,7 @@ module Copy : sig
     type t
 
     (** Create the state to copy the provided text. *)
-    val component : text:string Bonsai.t -> Bonsai.graph @ local -> t Bonsai.t
+    val component : text:string Bonsai.t -> Bonsai.graph -> t Bonsai.t
   end
 
   (** [view] creates the copy button component.

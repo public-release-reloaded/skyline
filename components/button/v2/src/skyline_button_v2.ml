@@ -21,10 +21,10 @@ module Loading = struct
     let component (local_ graph) =
       let in_flight_count, update_in_flight_count = Bonsai.state' 0 graph in
       let%arr in_flight_count and update_in_flight_count in
-      let handle effect =
+      let handle effect_ =
         let%bind.Effect () = update_in_flight_count (fun count -> count + 1) in
         Effect.protect
-          effect
+          effect_
           ~finally:(update_in_flight_count (fun count -> Int.max 0 (count - 1)))
       in
       { is_loading = in_flight_count > 0; handle }
@@ -47,7 +47,7 @@ module Loading = struct
     | While_effect_in_progress { handle; _ } -> handle on_click
   ;;
 
-  let while_effect_in_progress (graph @ local) =
+  let while_effect_in_progress (graph) =
     let%arr while_effect_in_progress = Loading_state.component graph in
     While_effect_in_progress while_effect_in_progress
   ;;

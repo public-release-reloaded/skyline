@@ -6,7 +6,7 @@ open! Bonsai_web
     This is an Effect-based alternative to the following browser api:
     {{:https://developer.mozilla.org/en-US/docs/Web/API/Window/confirm} window.confirm} *)
 
-(** A confirm dialog effect component that gives back an effect that resolves a boolean
+(** A confirm dialog effect_ component that gives back an effect_ that resolves a boolean
     when the modal is closed: either by selecting the confirm button (true) or dismissing
     the modal (false)
 
@@ -24,14 +24,14 @@ open! Bonsai_web
 
     Example usage:
     {[
-      let%arr confirm = Skyline_confirm_dialog_v2.effect graph in
+      let%arr confirm = Skyline_confirm_dialog_v2.effect_ graph in
       (* Later, in an event handler: *)
       match%bind.Effect confirm {%html|Delete this item?|} ~title:"Confirm" with
       | true -> delete_item ()
       | false -> Effect.Ignore
     ]} *)
-val effect
-  :  Bonsai.graph @ local
+val effect_
+  :  Bonsai.graph
   -> (?test_selector:Test_selector.t
       -> ?confirm_test_selector:Test_selector.t
       -> ?cancel_test_selector:Test_selector.t

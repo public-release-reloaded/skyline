@@ -18,6 +18,13 @@ let on_mount =
 let update ~old_input:() ~new_input:() () _ = ()
 let destroy () () _ = ()
 
-include functor Vdom.Attr.Hooks.Make
+include Vdom.Attr.Hooks.Make (struct
+  module State = State
+  module Input = Input
+  let init = init
+  let on_mount = on_mount
+  let update = update
+  let destroy = destroy
+end)
 
 let focus_on_mount = Vdom.Attr.create_hook "skyline-focus-on-mount" (create ())

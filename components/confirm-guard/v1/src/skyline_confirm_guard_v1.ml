@@ -7,7 +7,7 @@ type t =
   ; reset : unit Bonsai.Effect.t
   }
 
-let component (local_ graph) =
+let component (graph) =
   let last_set_time, set_time = Bonsai.state Time_ns.min_value_representable graph in
   let cooldown_until =
     let%arr last_set_time in

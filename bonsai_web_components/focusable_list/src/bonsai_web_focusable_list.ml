@@ -138,7 +138,7 @@ let create
   ?(wrap_around = Bonsai.return false)
   (module Id : Comparable.S_plain with type t = id)
   (ids : id Iarray.t Bonsai.t)
-  (local_ graph)
+  (graph)
   =
   let dom_refs = Keyed_dom_ref.create (module Id) graph in
   let has_focus, set_has_focus = Bonsai.state false graph in

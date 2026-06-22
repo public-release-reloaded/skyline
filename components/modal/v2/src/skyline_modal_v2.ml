@@ -18,7 +18,7 @@ let always_open
   ?(attrs = return [])
   content
   ~close
-  (local_ graph)
+  (graph)
   =
   let close_on_click_outside = close_on_click_outside_toplayer close_on_click_outside in
   let autoclose =
@@ -58,7 +58,7 @@ let always_open
     graph
 ;;
 
-let component ?close_on_click_outside ?close_on_esc ?attrs ?state content (local_ graph) =
+let component ?close_on_click_outside ?close_on_esc ?attrs ?state content (graph) =
   let state = Option.value_or_thunk state ~default:(fun () -> Bonsai.state false graph) in
   let is_open, set_is_open = state in
   let%sub () =
@@ -82,7 +82,7 @@ let component ?close_on_click_outside ?close_on_esc ?attrs ?state content (local
   set_is_open true
 ;;
 
-let effect ?close_on_click_outside ?close_on_esc ?attrs content graph =
+let effect_ ?close_on_click_outside ?close_on_esc ?attrs content graph =
   let state, action =
     Bonsai.actor
       ~default_model:Fqueue.empty

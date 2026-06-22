@@ -10,6 +10,6 @@ open! Bonsai_web
 val component
   :  is_open:bool Bonsai.t
   -> close:unit Effect.t Bonsai.t
-  -> content:(local_ Bonsai.graph -> Vdom.Node.t Bonsai.t)
-  -> local_ Bonsai.graph
+  -> content:(Bonsai.graph -> Vdom.Node.t Bonsai.t)
+  -> Bonsai.graph
   -> Vdom.Attr.t Bonsai.t

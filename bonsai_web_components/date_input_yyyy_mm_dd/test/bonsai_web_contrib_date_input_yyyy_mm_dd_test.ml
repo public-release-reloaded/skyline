@@ -71,7 +71,7 @@ module%test [@name "backspace on empty field moves to previous field"] _ = struc
 
   let dd_selector = Test_selector.make ~name:"dd" ()
 
-  let date_input_component (local_ graph) =
+  let date_input_component (graph) =
     let state = Date_input.State.create graph in
     let%arr state in
     Date_input.view
@@ -149,7 +149,7 @@ module%test [@name "backspace on empty field moves to previous field"] _ = struc
     [%expect
       {|
       ("default prevented" (key Backspace))
-      ("focus effect for" mm)
+      ("focus effect_ for" mm)
       |}]
   ;;
 end
@@ -158,7 +158,7 @@ module%test [@name "disabled"] _ = struct
   module Handle = Bonsai_web_test.Handle
   module Result_spec = Bonsai_web_test.Result_spec
 
-  let date_input_component ~disabled (local_ graph) =
+  let date_input_component ~disabled (graph) =
     let state = Date_input.State.create graph in
     let%arr state and disabled in
     Date_input.view

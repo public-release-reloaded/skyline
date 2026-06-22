@@ -12,8 +12,8 @@ let html_effect = Bonsai_web_clipboard.copy_html
 let link_effect = Bonsai_web_clipboard.copy_link
 
 let icon_button ?test_selector ?tooltip ?(icon = Codicons.Copy) ?intent ~text:value graph =
-  let effect = text value graph in
-  let%arr effect
+  let effect_ = text value graph in
+  let%arr effect_
   and tooltip =
     match tooltip with
     | Some tooltip -> tooltip
@@ -24,7 +24,7 @@ let icon_button ?test_selector ?tooltip ?(icon = Codicons.Copy) ?intent ~text:va
       in
       [%string "Copy %{snippet}"]
   in
-  match effect with
+  match effect_ with
   | `Idle on_click ->
     Skyline_button_v1.icon' ?test_selector ~tooltip ~on_click ?intent icon
   | `Copied ->

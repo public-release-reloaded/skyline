@@ -19,21 +19,21 @@ open! Bonsai_web
     layer. The modal container is viewport-constrained (by default it applies sensible
     max-width/max-height and centers itself).
 
-    {2 Choosing between [component] and [effect]}
+    {2 Choosing between [component] and [effect_]}
 
     This module provides two ways to create modals:
 
     - {b [component]} - For standalone modals. Use when:
-      - The modal doesn't need to return data as part of an effect chain.
+      - The modal doesn't need to return data as part of an effect_ chain.
       - You just need to display information or allow standalone interactions.
       - Managing open/close state directly is sufficient.
 
-    - {b [effect]} - For modals as part of an effect chain. Use when:
+    - {b [effect_]} - For modals as part of an effect_ chain. Use when:
       - You'd like to use the Modal as part of a series of effects
       - You're implementing confirmation dialogs *)
 
 (** [component] creates a standalone modal. See
-    {{!section:"Choosing between component and effect"} choosing guide} for when to use
+    {{!section:"Choosing between component and effect_"} choosing guide} for when to use
     this.
 
     - [?close_on_click_outside] determines if the modal closes when the user clicks
@@ -47,7 +47,7 @@ open! Bonsai_web
     {[
       let open_ =
         Skyline.Modal.component
-          (fun ~close:_ (_graph @ local) ->
+          (fun ~close:_ (_graph) ->
             Bonsai.return
               {%html|
                <Skyline.Dialog.view>
@@ -67,7 +67,7 @@ open! Bonsai_web
       let (_ : Skyline.Modal.Controls.t Bonsai.t) =
         Skyline.Modal.component
           ~state:(is_open, set_is_open)
-          (fun ~close:_ (_graph @ local) -> Bonsai.return {%html|...|})
+          (fun ~close:_ (_graph) -> Bonsai.return {%html|...|})
           graph
       in
       ()
@@ -77,19 +77,19 @@ val component
   -> ?close_on_esc:bool Bonsai.t
   -> ?attrs:Vdom.Attr.t list Bonsai.t
   -> ?state:bool Bonsai.t * (bool -> unit Effect.t) Bonsai.t
-  -> (close:unit Effect.t Bonsai.t -> Bonsai.graph @ local -> Vdom.Node.t Bonsai.t)
-  -> Bonsai.graph @ local
+  -> (close:unit Effect.t Bonsai.t -> Bonsai.graph -> Vdom.Node.t Bonsai.t)
+  -> Bonsai.graph
   -> unit Effect.t Bonsai.t
 
-(** [effect] creates a modal that returns a value via an Effect. See
-    {{!section:"Choosing between component and effect"} choosing guide} for when to use
+(** [effect_] creates a modal that returns a value via an Effect. See
+    {{!section:"Choosing between component and effect_"} choosing guide} for when to use
     this.
 
-    Binding on the effect will open the modal, and closing it will resolve the effect.
+    Binding on the effect_ will open the modal, and closing it will resolve the effect_.
     {[
       let get_user_input =
-        Skyline.Modal.effect
-          (fun initial_value ~close:_ ~resolve (graph @ local) ->
+        Skyline.Modal.effect_
+          (fun initial_value ~close:_ ~resolve (graph) ->
             let input_value, set_input_value = Bonsai.state initial_value graph in
             let on_submit =
               let%arr resolve and input_value in
@@ -104,16 +104,16 @@ val component
       let%bind.Effect user_input = get_user_input initial in
       Effect.print_s [%message (user_input : string option)]
     ]} *)
-val effect
+val effect_
   :  ?close_on_click_outside:bool Bonsai.t
   -> ?close_on_esc:bool Bonsai.t
   -> ?attrs:Vdom.Attr.t list Bonsai.t
   -> ('input Bonsai.t
       -> close:unit Effect.t Bonsai.t
       -> resolve:('res -> unit Effect.t) Bonsai.t
-      -> Bonsai.graph @ local
+      -> Bonsai.graph
       -> Vdom.Node.t Bonsai.t)
-  -> Bonsai.graph @ local
+  -> Bonsai.graph
   -> ('input -> 'res option Effect.t) Bonsai.t
 
 module Deprecated : sig
@@ -121,9 +121,9 @@ module Deprecated : sig
     :  ?close_on_click_outside:bool Bonsai.t
     -> ?close_on_esc:bool Bonsai.t
     -> ?attrs:Vdom.Attr.t list Bonsai.t
-    -> (Bonsai.graph @ local -> Vdom.Node.t Bonsai.t)
+    -> (Bonsai.graph -> Vdom.Node.t Bonsai.t)
     -> close:unit Effect.t Bonsai.t
-    -> Bonsai.graph @ local
+    -> Bonsai.graph
     -> unit
   [@@deprecated "[since 2025-10] Use [Skyline_modal_v2.component] instead"]
 end

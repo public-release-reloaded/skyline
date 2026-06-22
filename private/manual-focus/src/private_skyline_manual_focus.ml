@@ -32,7 +32,14 @@ module Hook = struct
 
   let destroy (_ : Input.t) () _ = ()
 
-  include functor Vdom.Attr.Hooks.Make
+  include Vdom.Attr.Hooks.Make (struct
+    module State = State
+    module Input = Input
+    let init = init
+    let on_mount = on_mount
+    let update = update
+    let destroy = destroy
+  end)
 
   let create input = Vdom.Attr.create_hook "skyline-manual-focus" (create input)
 end

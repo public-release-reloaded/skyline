@@ -59,7 +59,7 @@ end
     - [?suffix] optional node rendered to the right of the item content
     - [key] unique identifier for this item, used in keyboard navigation and test
       selectors
-    - [on_click] effect triggered when the item is selected
+    - [on_click] effect_ triggered when the item is selected
     - [children] list of nodes that make up the item's content
 
     Returns a [Content.t] that can be added to the options list. *)
@@ -163,7 +163,7 @@ module Expert : sig
       Provides keyboard navigation:
       - Arrow keys to navigate between items
       - Enter to select an item
-      - Escape to close (triggers the [close] effect)
+      - Escape to close (triggers the [close] effect_)
       - Left/Right to navigate in/out of sub-menus
 
       - [?test_selector] test selector for the options container
@@ -173,7 +173,7 @@ module Expert : sig
       - [?focus_on_activate] controls whether the options list should be focused on
         activate (default [false])
       - [options] the options [t] to render
-      - [close] effect to close the menu (triggered by Escape key or item selection)
+      - [close] effect_ to close the menu (triggered by Escape key or item selection)
 
       Returns a [Vdom.Node.t] representing the rendered menu options component. *)
   val component
@@ -183,7 +183,7 @@ module Expert : sig
     -> ?focus_on_activate:bool Bonsai.t
     -> t Bonsai.t
     -> close:unit Effect.t Bonsai.t
-    -> Bonsai.graph @ local
+    -> Bonsai.graph
     -> Vdom.Node.t Bonsai.t
 end
 

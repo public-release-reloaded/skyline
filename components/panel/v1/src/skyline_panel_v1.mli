@@ -13,7 +13,7 @@ val style_config : Ui.Style_config.t
 val component
   :  logic:'a Logic.t Bonsai.t
   -> content:'a Ui.Content.t
-  -> local_ Bonsai.graph
+  -> Bonsai.graph
   -> Vdom.Node.t Bonsai.t
 
 (** [columns] renders [views] as evenly-sized, resizable, side-by-side columns.

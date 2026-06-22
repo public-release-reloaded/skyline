@@ -142,7 +142,7 @@ module Styling =
     |}]
 
 module Content = struct
-  type 'a t = 'a Bonsai.t -> local_ Bonsai.graph -> Node.t Bonsai.t
+  type 'a t = 'a Bonsai.t -> Bonsai.graph -> Node.t Bonsai.t
 end
 
 type 'a flex_stack =
@@ -894,10 +894,10 @@ end
 let fixed_stack
   ~(recurse :
       'a recurse_state
-      -> local_ Bonsai.graph
+      -> Bonsai.graph
       -> (Node.t * A.t option * Node.t option) Bonsai.t)
   (recurse_state : 'a recurse_state)
-  (local_ graph)
+  (graph)
   : (view:Node.t * custom_header:Node.t option) Bonsai.t
   =
   let config = recurse_state_config recurse_state in
@@ -1080,7 +1080,7 @@ let fixed_stack
 let tabbed_stack
   ~(recurse :
       'a recurse_state
-      -> local_ Bonsai.graph
+      -> Bonsai.graph
       -> (Node.t * A.t option * Node.t option) Bonsai.t)
   ~tabs
   recurse_state
@@ -1231,10 +1231,10 @@ let stack
   ~(content : 'a Content.t)
   ~(recurse :
       'a recurse_state
-      -> local_ Bonsai.graph
+      -> Bonsai.graph
       -> (Node.t * A.t option * Node.t option) Bonsai.t)
   (recurse_state : 'a recurse_state)
-  (local_ graph)
+  (graph)
   : (Node.t * A.t option * Node.t option) Bonsai.t
   =
   let config = recurse_state_config recurse_state in
@@ -1296,7 +1296,7 @@ let component
   ~(style_config : Style_config.t Bonsai.t)
   ~(logic : 'a Logic.t Bonsai.t)
   ~(content : 'a Content.t)
-  (local_ graph)
+  (graph)
   : Node.t Bonsai.t
   =
   let%sub.Bonsai { config; inject; _ } = logic in

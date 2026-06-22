@@ -104,7 +104,7 @@ module Segment_spinbutton : sig
     }
   [@@deriving sexp_of]
 
-  val create : Config.t -> local_ Bonsai.graph -> t Bonsai.t
+  val create : Config.t -> Bonsai.graph -> t Bonsai.t
 end
 
 module Content : sig
@@ -176,7 +176,7 @@ module State : sig
       - [parse] — derive a domain value from the resolved spinbuttons. Returns [None] if
         the segments don't form a valid value.
       - [unparse] — given the resolved spinbuttons and a new domain value ([None] to
-        clear), produce an effect that sets each spinbutton's value accordingly.
+        clear), produce an effect_ that sets each spinbutton's value accordingly.
       - [equal] — equality on ['a option], used by the mirror to detect changes.
       - [state] — optional external value/setter pair for controlled mode. If omitted, an
         internal [Bonsai.state_opt] is created. *)
@@ -186,6 +186,6 @@ module State : sig
     -> unparse:('s -> 'a option -> unit Effect.t)
     -> equal:('a option -> 'a option -> bool)
     -> ?state:'a option Bonsai.t * ('a option -> unit Effect.t) Bonsai.t
-    -> local_ Bonsai.graph
+    -> Bonsai.graph
     -> ('s, 'a) t Bonsai.t
 end

@@ -4,7 +4,7 @@ open Bonsai_web
 (** A data source produces a filtered list of suggestions given a query.
     [~query_for_suggestions] controls which items are fetched/filtered. *)
 type 'a t =
-  query_for_suggestions:string Bonsai.t -> local_ Bonsai.graph -> 'a list Bonsai.t
+  query_for_suggestions:string Bonsai.t -> Bonsai.graph -> 'a list Bonsai.t
 
 type ('a, 'collection) create_client_side :=
   to_search_string:('a -> string)

@@ -28,7 +28,11 @@ module Path = struct
 
   let comparator = Nonempty_list.comparator String.comparator
 
-  include functor Comparable.Make_using_comparator
+  include Comparable.Make_using_comparator (struct
+    type nonrec t = t [@@deriving sexp]
+    type nonrec comparator_witness = comparator_witness
+    let comparator = comparator
+  end)
 
   module Segment = struct
     include Path_segment
@@ -756,12 +760,12 @@ let component
   ?(disable_keyboard_navigation = false)
   ?(has_external_children = fun _ _ -> false)
   ?segment:(render_segment =
-      fun _ segment (local_ _graph) ->
+      fun _ segment (_graph) ->
         let%arr segment in
         Path.Segment.component segment)
   ?item:(render_item = fun path segment _ graph -> render_segment path segment graph)
   (items_by_path : a Path.Map.t Bonsai.t)
-  (local_ graph)
+  (graph)
   =
   let collapsed_paths, toggle_collapsed =
     match external_collapsed_state with
@@ -802,8 +806,8 @@ let component
   | Tree ->
     let tree =
       let on_click =
-        (* If there is [Some on_click] and [on_click path item] resolves to [Some effect],
-           then attach the effect to the row, which means you have to click exactly the
+        (* If there is [Some on_click] and [on_click path item] resolves to [Some effect_],
+           then attach the effect_ to the row, which means you have to click exactly the
            little chevron to [toggle_collapsed]. Else [toggle_collapsed path] when
            clicking any part of the row. *)
         match on_click with
@@ -827,7 +831,7 @@ let component
            ~has_external_children
            items_by_path
            graph)
-        ~f:(fun key row (local_ graph) ->
+        ~f:(fun key row (graph) ->
           let%arr row
           and view =
             tree_row

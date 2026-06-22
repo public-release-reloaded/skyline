@@ -109,7 +109,7 @@ end
     Parameters:
     - [?default_open] - set whether the accordion is open by default. Changing the initial
       value will reset the accordion's internal state.
-    - [?on_toggle] - provide an effect invoked when the accordion state has changed.
+    - [?on_toggle] - provide an effect_ invoked when the accordion state has changed.
     - [?group] - rendering multiple accordions with the same [group_id] will ensure that
     - [?size] Controls the accordion's typography sizing (defaults to [`Md]) *)
 val view
@@ -150,7 +150,7 @@ module Controlled : sig
   val make_grouped_state
     :  ?initial_open:'id
     -> equal:('id -> 'id -> bool)
-    -> Bonsai.graph @ local
+    -> Bonsai.graph
     -> ('id Bonsai.t -> bool Bonsai.t * (bool -> unit Effect.t) Bonsai.t)
 end
 

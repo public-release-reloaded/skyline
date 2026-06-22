@@ -20,7 +20,7 @@ module Controller = struct
     (module M : Comparable.S_plain with type t = a)
     ~state:(selected, set_selected)
     ~options
-    (graph @ local)
+    (graph)
     =
     let enabled_values =
       let%arr options in
@@ -250,7 +250,7 @@ module Optional = struct
       (module M : Comparable.S_plain with type t = a)
       ~state:(selected, set_selected)
       ~options
-      (graph @ local)
+      (graph)
       =
       Controller.component
         (module struct
@@ -258,7 +258,7 @@ module Optional = struct
 
           let sexp_of_t = Option.sexp_of_t (Comparator.sexp_of_t M.comparator)
 
-          include functor Comparable.Make_plain
+          include Comparable.Make_plain (struct type nonrec t = t [@@deriving compare, sexp_of] end)
         end)
         ~state:(selected, set_selected)
         ~options

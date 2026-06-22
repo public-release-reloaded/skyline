@@ -172,7 +172,7 @@ let component'
   ?(print_full_document = Bonsai.return false)
   ?custom_extension
   document
-  (local_ graph)
+  (graph)
   =
   let theme =
     match%arr Skyline_entrypoint.theme graph with
@@ -289,7 +289,7 @@ let component
   ?print_full_document
   ?custom_extension
   document
-  (local_ graph)
+  (graph)
   =
   component'
     ?language
@@ -316,7 +316,7 @@ let component_or_error
   ?print_full_document
   ?custom_extension
   document
-  (local_ graph)
+  (graph)
   =
   let error, set_error = Bonsai.state (Ok ()) graph in
   let%arr error

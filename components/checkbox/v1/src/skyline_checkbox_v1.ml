@@ -35,10 +35,10 @@ module Style = struct
   let disabled = Css_gen.create ~field:"cursor" ~value:"not-allowed" |> Vdom.Attr.style
 end
 
-let on_enter effect =
+let on_enter effect_ =
   Vdom.Attr.on_keydown (fun event ->
     match Js_of_ocaml.Dom_html.Keyboard_code.of_event event with
-    | Enter -> effect
+    | Enter -> effect_
     | _ -> Effect.Ignore)
 ;;
 

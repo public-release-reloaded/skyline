@@ -21,7 +21,7 @@ module Controller : sig
   val make
     :  state:'a Bonsai.t * ('a -> unit Effect.t) Bonsai.t
     -> equal:('a -> 'a -> bool)
-    -> Bonsai.graph @ local
+    -> Bonsai.graph
     -> 'a t Bonsai.t
 
   (** [item] produces an [Item.t] for a single option. *)

@@ -43,7 +43,7 @@ module State : sig
   val create
     :  ?state:Date.t option Bonsai.t * (Date.t option -> unit Effect.t) Bonsai.t
     -> ?today_for_test:Date.t
-    -> Bonsai.graph @ local
+    -> Bonsai.graph
     -> t Bonsai.t
 end
 

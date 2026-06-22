@@ -128,14 +128,14 @@ val component
   -> ?segment:
        (Path.t Bonsai.t
         -> Path.Segment.t Bonsai.t
-        -> Bonsai.graph @ local
+        -> Bonsai.graph
         -> Vdom.Node.t Bonsai.t)
   -> ?item:
        (Path.t Bonsai.t
         -> Path.Segment.t Bonsai.t
         -> 'a Bonsai.t
-        -> Bonsai.graph @ local
+        -> Bonsai.graph
         -> Vdom.Node.t Bonsai.t)
   -> 'a Path.Map.t Bonsai.t
-  -> Bonsai.graph @ local
+  -> Bonsai.graph
   -> Vdom.Node.t Bonsai.t

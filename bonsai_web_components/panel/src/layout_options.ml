@@ -46,7 +46,7 @@ let default_style =
   }
 ;;
 
-let child_config_buttons ~open_config_editor ~config ~inject (local_ graph) =
+let child_config_buttons ~open_config_editor ~config ~inject (graph) =
   match%sub config with
   | { Bonsai_web_panel_config.config = Content content; _ } ->
     (match open_config_editor with
@@ -128,7 +128,7 @@ let single_panel_row ~style_config ~config ~title =
     |> Option.return
 ;;
 
-let panel_layout_options ~open_config_editor ~style_config ~recurse state (local_ graph)
+let panel_layout_options ~open_config_editor ~style_config ~recurse state (graph)
   : N.t list Bonsai.t
   =
   let%sub ~config, ~inject, ~child_layout = state in
@@ -164,7 +164,7 @@ let panel_layout_options ~open_config_editor ~style_config ~recurse state (local
     Bonsai.assoc
       (module Bonsai_web_panel_config.Panel_id)
       children_with_ids
-      ~f:(fun _panel_id child_data (local_ graph) ->
+      ~f:(fun _panel_id child_data (graph) ->
         let%sub child_index, config, layout = child_data in
         let child_inject =
           let%arr inject and config in
@@ -225,7 +225,7 @@ let panel_layout_options ~open_config_editor ~style_config ~recurse state (local
     Bonsai.assoc
       (module Bonsai_web_panel_config.Panel_id)
       tabs_with_ids
-      ~f:(fun _panel_id tab_data (local_ graph) ->
+      ~f:(fun _panel_id tab_data (graph) ->
         let%sub tab_index, config, title = tab_data in
         let child_inject =
           let%arr inject and config in
@@ -262,7 +262,7 @@ let component
   ?presets
   ?open_config_editor
   ~logic
-  (local_ graph)
+  (graph)
   =
   let%sub { Logic.inject; config; set_config } = logic in
   let preset_chooser =

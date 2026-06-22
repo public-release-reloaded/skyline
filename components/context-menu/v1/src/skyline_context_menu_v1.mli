@@ -11,7 +11,7 @@ module Item : sig
   (** An item which can appear in a context menu. *)
   type 'a t [@@deriving sexp_of]
 
-  (** Create a menu item that triggers the provided effect when selected. *)
+  (** Create a menu item that triggers the provided effect_ when selected. *)
   val single
     :  ?key:string
     -> ?disabled:bool
@@ -54,29 +54,29 @@ val component
   -> ?on_contextmenu:bool Bonsai.t
   -> ?on_click:bool Bonsai.t
   -> unit t Bonsai.t
-  -> local_ Bonsai.graph
+  -> Bonsai.graph
   -> Vdom.Attr.t Bonsai.t
 
 (** A lower level component that provides a menu which is attached to another dom element
     like a [Popover], it behaves the same as
     [component ~position_at_cursor:(return false)], except that the caller is responsible
-    for triggering the menu using the returned effect.
+    for triggering the menu using the returned effect_.
 
     You usually want to use [component] instead. *)
 val manual_popover
   :  ?position:Skyline_popover_v1.Position.t Bonsai.t
   -> ?alignment:Skyline_popover_v1.Alignment.t Bonsai.t
   -> unit t Bonsai.t
-  -> local_ Bonsai.graph
+  -> Bonsai.graph
   -> Vdom.Attr.t Bonsai.t * unit Effect.t Bonsai.t
 
 (** A lower level component which provides a menu that is displayed at the position
-    provided when triggering the effect. This behaves like e.g. the [on_click] attr
+    provided when triggering the effect_. This behaves like e.g. the [on_click] attr
     returned from [component] except that the caller is responsible for triggering the
-    menu using the returned effect.
+    menu using the returned effect_.
 
     You usually want to use [component] instead. *)
 val manual_position
   :  unit t Bonsai.t
-  -> local_ Bonsai.graph
+  -> Bonsai.graph
   -> (top:float -> left:float -> unit Effect.t) Bonsai.t

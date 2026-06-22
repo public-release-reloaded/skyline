@@ -67,7 +67,7 @@ module Controller : sig
   val create
     :  ?format:Format.t
     -> ?state:State.t Bonsai.t * (State.t -> unit Effect.t) Bonsai.t
-    -> Bonsai.graph @ local
+    -> Bonsai.graph
     -> t Bonsai.t
 end
 

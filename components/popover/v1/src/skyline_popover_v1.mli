@@ -46,8 +46,8 @@ val component
   -> ?close_on_click_outside:bool Bonsai.t
   -> ?width:Width.t Bonsai.t
   -> ?padding:Css_gen.Length.t Bonsai.t
-  -> (hide:unit Effect.t Bonsai.t -> Bonsai.graph @ local -> Vdom.Node.t Bonsai.t)
-  -> Bonsai.graph @ local
+  -> (hide:unit Effect.t Bonsai.t -> Bonsai.graph -> Vdom.Node.t Bonsai.t)
+  -> Bonsai.graph
   -> t Bonsai.t
 
 (** An attribute that will attach the popover to a given element. *)

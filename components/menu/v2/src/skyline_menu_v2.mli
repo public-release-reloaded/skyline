@@ -97,7 +97,7 @@ val controller
   -> ?position:Position.t Bonsai.t
   -> ?alignment:Alignment.t Bonsai.t
   -> ?state:State.t Bonsai.t * (State.t -> unit Effect.t) Bonsai.t
-  -> Bonsai.graph @ local
+  -> Bonsai.graph
   -> t Bonsai.t
 
 (** Creates an [attr] that binds an [on_click] event to open the menu.

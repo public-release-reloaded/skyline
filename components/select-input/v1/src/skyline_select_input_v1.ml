@@ -11,7 +11,7 @@ let component
   ?(disabled = Bonsai.return false)
   ~to_string
   choices
-  (local_ graph)
+  (graph)
   =
   let current, update =
     match external_state with

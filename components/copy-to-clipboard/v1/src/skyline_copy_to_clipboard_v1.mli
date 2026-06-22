@@ -6,13 +6,13 @@ type t =
   | `Copied
   ]
 
-val text : string Bonsai.t -> local_ Bonsai.graph -> t Bonsai.t
-val html : string Bonsai.t -> local_ Bonsai.graph -> t Bonsai.t
+val text : string Bonsai.t -> Bonsai.graph -> t Bonsai.t
+val html : string Bonsai.t -> Bonsai.graph -> t Bonsai.t
 
 val link
   :  url:string Bonsai.t
   -> title:string Bonsai.t
-  -> local_ Bonsai.graph
+  -> Bonsai.graph
   -> t Bonsai.t
 
 val text_effect : string -> unit Effect.t
@@ -25,5 +25,5 @@ val icon_button
   -> ?icon:Codicons.t
   -> ?intent:Skyline_theme_v1.Color.t
   -> text:string Bonsai.t
-  -> Bonsai.graph @ local
+  -> Bonsai.graph
   -> Vdom.Node.t Bonsai.t

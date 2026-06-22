@@ -29,7 +29,7 @@ module Stable = struct
                ())
 
       include Id.Stable.V1
-      include functor Comparable.Make
+      include Comparable.Make (struct type nonrec t = t [@@deriving sexp, compare] end)
 
       let%expect_test _ =
         print_endline [%bin_and_sexp_digest: t];

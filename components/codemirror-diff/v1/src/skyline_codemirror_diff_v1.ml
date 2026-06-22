@@ -571,7 +571,7 @@ let side_by_side ?report_error ~keep_ws ~context ~other_side left_or_right =
                Bonsai.Effect.Expert.handle
                  (report_error (Or_error.of_exn exn))
                  ~on_exn:(fun exn ->
-                   Exn.reraise exn "Unhandled exception raised in effect");
+                   Exn.reraise exn "Unhandled exception raised in effect_");
                Codemirror.View.Decoration.set ~sort:true []
              | None -> raise exn))
     | `Right ->
@@ -610,7 +610,7 @@ let side_by_side ?report_error ~keep_ws ~context ~other_side left_or_right =
                Bonsai.Effect.Expert.handle
                  (report_error (Or_error.of_exn exn))
                  ~on_exn:(fun exn ->
-                   Exn.reraise exn "Unhandled exception raised in effect");
+                   Exn.reraise exn "Unhandled exception raised in effect_");
                Codemirror.View.Decoration.set ~sort:true []
              | None -> raise exn))
   in

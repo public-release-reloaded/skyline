@@ -88,7 +88,7 @@ type t = private
     content is shown in the browser top layer and positioned relative to that anchor.
 
     Content:
-    - [contents] A function that produces the popover body. It receives [~hide], an effect
+    - [contents] A function that produces the popover body. It receives [~hide], an effect_
       you can call to close the popover (equivalent to [set_is_open false]), and [graph].
       The content is rendered in the browser top layer and is not a DOM-child of the
       anchor.
@@ -129,8 +129,8 @@ val component
   -> ?focus_on_show:bool Bonsai.t
   -> ?close_on_click_outside:bool Bonsai.t
   -> ?state:bool Bonsai.t * (bool -> unit Effect.t) Bonsai.t
-  -> (hide:unit Effect.t Bonsai.t -> Bonsai.graph @ local -> Vdom.Node.t Bonsai.t)
-  -> Bonsai.graph @ local
+  -> (hide:unit Effect.t Bonsai.t -> Bonsai.graph -> Vdom.Node.t Bonsai.t)
+  -> Bonsai.graph
   -> t Bonsai.t
 
 (** Like [component], but does not wrap [contents] in a card. This lets you render content
@@ -144,8 +144,8 @@ val component'
   -> ?focus_on_show:bool Bonsai.t
   -> ?close_on_click_outside:bool Bonsai.t
   -> ?state:bool Bonsai.t * (bool -> unit Effect.t) Bonsai.t
-  -> (hide:unit Effect.t Bonsai.t -> Bonsai.graph @ local -> Vdom.Node.t Bonsai.t)
-  -> Bonsai.graph @ local
+  -> (hide:unit Effect.t Bonsai.t -> Bonsai.graph -> Vdom.Node.t Bonsai.t)
+  -> Bonsai.graph
   -> t Bonsai.t
 
 module For_docs : sig

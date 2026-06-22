@@ -37,11 +37,11 @@ let view
     |}]
 ;;
 
-let effect (graph @ local) =
+let effect_ (graph) =
   let effect_in =
-    Skyline_modal_v2.effect
+    Skyline_modal_v2.effect_
       ~close_on_esc:(Bonsai.return true)
-      (fun in_ ~close ~resolve:_ (_graph @ local) ->
+      (fun in_ ~close ~resolve:_ (_graph) ->
         let%arr ( ~test_selector
                 , ~button_test_selector
                 , ~button_label

@@ -29,25 +29,25 @@ end
 
     State is not synced between local and session storage; you must choose which to use. *)
 val item
-  :  here:[%call_pos]
+  :  here:Source_code_position.t
   -> (module S with type t = 'm)
   -> ?kind:Kind.t
   -> unique_id:string Bonsai.t
-  -> local_ Bonsai.graph
+  -> Bonsai.graph
   -> 'm option Bonsai.t * ('m -> unit Effect.t) Bonsai.t
 
 (** You should wrap your top-level computation in [with_storage] so that multiple calls to
     [item] with the same [unique_id] and [kind] share state. *)
 val with_storage
-  :  f:(local_ Bonsai.graph -> 'a Bonsai.t)
-  -> local_ Bonsai.graph
+  :  f:(Bonsai.graph -> 'a Bonsai.t)
+  -> Bonsai.graph
   -> 'a Bonsai.t
 
 module Raw : sig
   (** Wrapper around [localStorage] and [sessionStorage] that allows imperative
       reading/writing. *)
   val handle
-    :  here:[%call_pos]
+    :  here:Source_code_position.t
     -> ?kind:Kind.t
     -> (module Sexpable with type t = 'm)
     -> read_from_storage:(string -> 'm option) * write_to_storage:(string -> 'm -> unit)

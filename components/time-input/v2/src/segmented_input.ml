@@ -39,7 +39,7 @@ module Segment_state = struct
     let apply_action = apply_action
   end
 
-  let create (local_ graph) =
+  let create (graph) =
     Bonsai.actor
       ~default_model:initial_state
       ~recv:(fun _ctx model (action : Action.t) ->
@@ -80,7 +80,7 @@ module Segment_spinbutton = struct
       "" ~aria_label:(t.config.aria_label : string) ~segment:(t.state : Segment_state.t)]
   ;;
 
-  let create (config : Config.t) (local_ graph) =
+  let create (config : Config.t) (graph) =
     let state, apply_action = Segment_state.create graph in
     let%sub { focus; attr = focus_attr; blur = _ } =
       Effect.Focus.on_effect ~name_for_testing:config.aria_label () graph
@@ -137,11 +137,11 @@ module Content = struct
         then []
         else (
           let on_key_down event =
-            let with_stop_propagation effect =
+            let with_stop_propagation effect_ =
               let event = Browser_extra.Coercion.of_jsoo_event event in
               event##preventDefault;
               event##stopPropagation;
-              effect |> Effect.ignore_m
+              effect_ |> Effect.ignore_m
             in
             match Vdom_keyboard.Keyboard_event.Keyboard_code.of_event event with
             | Backspace | Delete ->
@@ -151,18 +151,18 @@ module Content = struct
                  apply_action (Set_value (fun _ -> None)) |> with_stop_propagation)
             | ArrowUp ->
               let new_value = config.increment seg_state.value in
-              let effect =
+              let effect_ =
                 let%bind.Effect _ = apply_action (Set_value (fun _ -> Some new_value)) in
                 apply_action Start_editing
               in
-              effect |> with_stop_propagation
+              effect_ |> with_stop_propagation
             | ArrowDown ->
               let new_value = config.decrement seg_state.value in
-              let effect =
+              let effect_ =
                 let%bind.Effect _ = apply_action (Set_value (fun _ -> Some new_value)) in
                 apply_action Start_editing
               in
-              effect |> with_stop_propagation
+              effect_ |> with_stop_propagation
             | ArrowRight -> focus_next_part |> with_stop_propagation
             | ArrowLeft -> focus_prev_part |> with_stop_propagation
             | code ->
@@ -295,7 +295,7 @@ module State = struct
     }
   [@@deriving sexp_of]
 
-  let create ~spinbuttons ~parse ~unparse ~equal ?state (local_ graph) =
+  let create ~spinbuttons ~parse ~unparse ~equal ?state (graph) =
     let external_value, external_set =
       Option.value_or_thunk state ~default:(fun () -> Bonsai.state_opt graph)
     in

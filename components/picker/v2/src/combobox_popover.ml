@@ -24,7 +24,7 @@ let target_is_inside_anchor ~anchor_id ~target =
   | Some element -> Js.Opt.test (element##closest selector)
 ;;
 
-let component ~is_open ~close ~content (local_ graph) =
+let component ~is_open ~close ~content (graph) =
   let anchor_id = Bonsai.path_id graph in
   let close_on_click_outside =
     let%arr anchor_id in

@@ -82,7 +82,7 @@ let component' ~intent ~icon message =
 
 let component ~intent ~icon message = component' ~intent ~icon [ Vdom.Node.text message ]
 
-let with_actions ~dropdown ~intent ~icon message (local_ graph) =
+let with_actions ~dropdown ~intent ~icon message (graph) =
   let has_menu =
     let%arr dropdown in
     not (List.is_empty dropdown)

@@ -66,7 +66,7 @@ let controller
   ?(position = Bonsai.return Position.Auto)
   ?(alignment = Bonsai.return Alignment.Start)
   ?state
-  (graph @ local)
+  (graph)
   =
   let state, set_state = Option.value ~default:(Bonsai.state State.Closed graph) state in
   let close =
@@ -113,7 +113,7 @@ let is_ctrl_held event =
 ;;
 
 let menu_effect_of_event menu ~options ~event ~open_at =
-  let effect event =
+  let effect_ event =
     if is_ctrl_held event
     then Effect.Ignore
     else (
@@ -144,7 +144,7 @@ let menu_effect_of_event menu ~options ~event ~open_at =
       let%bind.Effect options in
       menu.set_state (State.Opened_at_position (options, anchor)))
   in
-  effect event
+  effect_ event
 ;;
 
 let on_click ?(open_at = Open_at.Cursor) menu ~options =

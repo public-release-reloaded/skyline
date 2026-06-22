@@ -33,7 +33,7 @@ type 'state t =
 let component
   ?(show_loading_after = Bonsai.return (Time_ns.Span.of_int_ms 300))
   input
-  (local_ graph)
+  (graph)
   =
   let get_current_time = Bonsai.Clock.get_current_time graph in
   let model, action =
@@ -80,15 +80,15 @@ let component
   { state; show_loading; get_current_time; action }
 ;;
 
-let action { get_current_time; action; _ } ~update effect =
+let action { get_current_time; action; _ } ~update effect_ =
   let%bind.Effect timestamp = get_current_time in
   let%bind.Effect id = action (Start { timestamp; update }) in
-  let%bind.Effect output = effect in
+  let%bind.Effect output = effect_ in
   let%bind.Effect _ = action (Complete id) in
   Effect.return output
 ;;
 
-let poll_is_up_to_date poll (local_ graph) =
+let poll_is_up_to_date poll (graph) =
   let%sub { Rpc_effect.Poll_result.Legacy_record.inflight_query; _ } = poll in
   let upon_query_dispatched =
     Bonsai_kernel_wait_effect.upon (inflight_query >>| Option.is_some) graph

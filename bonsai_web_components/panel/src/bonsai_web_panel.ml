@@ -140,7 +140,7 @@ let component
   ?custom_header
   ~logic
   ~(content : 'a Ui.Content.t)
-  (local_ graph)
+  (graph)
   =
   Ui.component ?open_config_editor ?custom_header ~style_config ~logic ~content graph
 ;;
@@ -150,7 +150,7 @@ let layout_options_component
   ?style_config
   ?open_config_editor
   ~logic
-  (local_ graph)
+  (graph)
   =
   Layout_options.component ?presets ?style_config ?open_config_editor ~logic graph
 ;;

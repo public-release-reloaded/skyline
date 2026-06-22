@@ -13,7 +13,7 @@ let install_listener_for_computation subtree graph =
   Private_skyline_keyboard_shortcut.install_listener ~mode:`Local subtree graph
 ;;
 
-let register' ?ignore_modifier ~effect key graph =
+let register' ?ignore_modifier ~effect_ key graph =
   let modifier =
     let%arr ignore_modifier = Bonsai.transpose_opt ignore_modifier
     and key in
@@ -22,13 +22,13 @@ let register' ?ignore_modifier ~effect key graph =
     | Some false | None -> `None
     | Some true -> `Any
   in
-  Private_skyline_keyboard_shortcut.register_shortcut ~effect ~modifier ~key graph
+  Private_skyline_keyboard_shortcut.register_shortcut ~effect_ ~modifier ~key graph
 ;;
 
-let register ~effect shortcut graph =
+let register ~effect_ shortcut graph =
   let%sub modifier, key =
     let%arr modifier, shortcut = shortcut in
     (modifier :> [ `Any | `None | Modifier.t ]), shortcut
   in
-  Private_skyline_keyboard_shortcut.register_shortcut ~effect ~modifier ~key graph
+  Private_skyline_keyboard_shortcut.register_shortcut ~effect_ ~modifier ~key graph
 ;;

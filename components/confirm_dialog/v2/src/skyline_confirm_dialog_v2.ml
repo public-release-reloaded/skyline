@@ -50,11 +50,11 @@ let view
     |}]
 ;;
 
-let effect (graph @ local) =
+let effect_ (graph) =
   let effect_in =
-    Skyline_modal_v2.effect
+    Skyline_modal_v2.effect_
       ~close_on_esc:(Bonsai.return true)
-      (fun in_ ~close ~resolve (_graph @ local) ->
+      (fun in_ ~close ~resolve (_graph) ->
         let%arr ( ~test_selector
                 , ~confirm_test_selector
                 , ~cancel_test_selector
@@ -124,7 +124,7 @@ module Deprecated = struct
       =
       let on_click =
         match availability_like with
-        | `Available effect -> effect
+        | `Available effect_ -> effect_
         | _ -> Effect.Ignore
       in
       let disabled =

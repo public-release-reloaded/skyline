@@ -23,7 +23,7 @@ let row_attr ~on_enter =
     match Dom_html.Keyboard_code.of_event event with
     | Enter ->
       let event_target_is_whole_row =
-        (* We do not want to trigger the effect when we press [Enter] on something like a
+        (* We do not want to trigger the effect_ when we press [Enter] on something like a
            collapse chevron in the tree view. *)
         phys_equal event##.currentTarget (Js.Opt.return (Dom_html.eventTarget event))
       in

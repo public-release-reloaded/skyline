@@ -11,8 +11,8 @@ open! Bonsai_web
     This is an overlay element that sizes to its contents and renders in the browser top
     layer. It is presented via a [Modal] and is viewport-constrained. *)
 
-(** An alert dialog effect component displays an alert in a modal dialog. It returns an
-    effect that resolves when the modal is closed.
+(** An alert dialog effect_ component displays an alert in a modal dialog. It returns an
+    effect_ that resolves when the modal is closed.
 
     The bonsai-level-call only requires passing a bonsai graph.
 
@@ -27,12 +27,12 @@ open! Bonsai_web
 
     Example usage:
     {[
-      let%arr show_alert = Skyline_alert_dialog_v2.effect graph in
+      let%arr show_alert = Skyline_alert_dialog_v2.effect_ graph in
       (* Later, in an event handler: *)
       show_alert {%html|Something went wrong!|} ~title:"Error"
     ]} *)
-val effect
-  :  Bonsai.graph @ local
+val effect_
+  :  Bonsai.graph
   -> (?test_selector:Test_selector.t
       -> ?button_test_selector:Test_selector.t
       -> ?button_label:string

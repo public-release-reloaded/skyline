@@ -4,7 +4,7 @@ open! Bonsai_web
 module Action : sig
   type t
 
-  (** A generic action that triggers the given effect on click. *)
+  (** A generic action that triggers the given effect_ on click. *)
   val single
     :  ?return_focus_to_input:bool
     -> ?intent:Skyline_theme_v1.Color.t
@@ -63,7 +63,7 @@ val component
   -> ?actions:Action.t list Bonsai.t
   -> ?autofocus:bool Bonsai.t
   -> placeholder:string Bonsai.t
-  -> local_ Bonsai.graph
+  -> Bonsai.graph
   -> t Bonsai.t
 
 (** The text input element that can be renderd in the UI. *)

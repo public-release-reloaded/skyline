@@ -13,7 +13,7 @@ let last_value ~equal a b graph =
   if Time_ns.(time_a > time_b) then value_a else value_b
 ;;
 
-let last_value_update_or_override ~equal ~default_model (local_ graph) =
+let last_value_update_or_override ~equal ~default_model (graph) =
   let override, set = Bonsai.state_opt graph ~equal in
   let set_override =
     let%arr set in

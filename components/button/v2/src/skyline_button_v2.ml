@@ -465,14 +465,14 @@ module Loading_state = struct
     ; handle : 'a. 'a Effect.t -> 'a Effect.t
     }
 
-  let component (local_ graph) =
+  let component (graph) =
     let { Bonsai.Toggle.state = is_loading; set_state = set_loading; toggle = _ } =
       Bonsai.toggle' ~default_model:false graph
     in
     let%arr is_loading and set_loading in
-    let handle effect =
+    let handle effect_ =
       let%bind.Effect () = set_loading true in
-      let%bind.Effect result = effect in
+      let%bind.Effect result = effect_ in
       let%bind.Effect () = set_loading false in
       Effect.return result
     in

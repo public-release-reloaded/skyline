@@ -117,14 +117,14 @@ let content
                        | Enter | NumpadEnter | Space ->
                          evt##preventDefault;
                          Effect.Many
-                           (* NOTE: effect ordering is sensitive here. *)
+                           (* NOTE: effect_ ordering is sensitive here. *)
                            [ focus_chip_or_input ~target_index:(chip_index + 1)
                            ; deselect_item item
                            ]
                        | Backspace ->
                          evt##preventDefault;
                          Effect.Many
-                           (* NOTE: effect ordering is sensitive here. *)
+                           (* NOTE: effect_ ordering is sensitive here. *)
                            [ focus_chip_or_input ~target_index:(chip_index - 1)
                            ; deselect_item item
                            ]

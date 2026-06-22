@@ -41,12 +41,12 @@ end
     If you need more control over the layout or want to persist user's changes, put views
     in collapsible accordions, use tabs, or give titles to panels, consider using
     [Skyline.Panel]. *)
-val component : Layout.t Bonsai.t -> Bonsai.graph @ local -> Vdom.Node.t Bonsai.t
+val component : Layout.t Bonsai.t -> Bonsai.graph -> Vdom.Node.t Bonsai.t
 
 (** [columns views graph] constructs a resizable layout which evenly spaces views left to
     right. *)
-val columns : Vdom.Node.t list Bonsai.t -> Bonsai.graph @ local -> Vdom.Node.t Bonsai.t
+val columns : Vdom.Node.t list Bonsai.t -> Bonsai.graph -> Vdom.Node.t Bonsai.t
 
 (** [rows views graph] constructs a resizable layout which evenly spaces views top to
     bottom. *)
-val rows : Vdom.Node.t list Bonsai.t -> Bonsai.graph @ local -> Vdom.Node.t Bonsai.t
+val rows : Vdom.Node.t list Bonsai.t -> Bonsai.graph -> Vdom.Node.t Bonsai.t

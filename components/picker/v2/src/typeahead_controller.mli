@@ -53,9 +53,9 @@ module Highlighted_splits = Highlighted_splits
     - [~selection_mode] - controls how selections are tracked. [Single_ux] saves the
       selected item and updates the input text. [Effect_only] does not save any selection
       and resets the input after each selection. Use [Effect_only] when the selection is
-      immediately handled in an effect (e.g. by updating some external state) and the
+      immediately handled in an effect_ (e.g. by updating some external state) and the
       component should reset after each selection.
-    - [?on_select] - effect run whenever the user selects an item. The payload depends on
+    - [?on_select] - effect_ run whenever the user selects an item. The payload depends on
       the selection mode; see [Selection_mode] for more information.
     - [?state] - a [(selected, set_selected)] pair. Use this if you need a controlled
       selection state, e.g. if the selection must live outside the component.
@@ -82,7 +82,7 @@ val component
   -> ?render_suggestion:
        ('a -> highlight:(string -> Highlighted_splits.t) -> Vdom.Node.t) Bonsai.t
   -> ?render_popover_contents:(Vdom.Node.t -> Vdom.Node.t) Bonsai.t
-  -> Bonsai.graph @ local
+  -> Bonsai.graph
   -> ('a, 'selection) t Bonsai.t
 
 (** The current selection and its setter.
@@ -121,7 +121,7 @@ module Private : sig
       [Skyline_text_input_v2.Composite.input]). Does not include value binding or
       on_input; those are provided by {!combobox_input_state}.
 
-      [~on_backspace_when_empty] is the effect to fire when the user presses Backspace
+      [~on_backspace_when_empty] is the effect_ to fire when the user presses Backspace
       with an empty input. Callers that want the default "remove the rightmost chip"
       behavior should pass [deselect_last]. Backspace while the input has text always
       falls through to normal text editing.

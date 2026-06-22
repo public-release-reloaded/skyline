@@ -45,7 +45,14 @@ module Set_globals = struct
     Private_skyline_exn_handler.remove_uncaught_exception_handler ()
   ;;
 
-  include functor Vdom.Attr.Hooks.Make
+  include Vdom.Attr.Hooks.Make (struct
+    module State = State
+    module Input = Input
+    let init = init
+    let on_mount = on_mount
+    let update = update
+    let destroy = destroy
+  end)
 end
 
 let theme_scope =

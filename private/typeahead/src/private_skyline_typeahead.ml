@@ -176,7 +176,7 @@ let suggestion_list ~inject ~filtered ~suggestion ~offset ~limit ~current =
   |> Skyline_flex_v1.column ~align:Stretch
 ;;
 
-let suggestion_popover ~input_width suggestions (local_ _graph) =
+let suggestion_popover ~input_width suggestions (_graph) =
   let%arr suggestions and input_width in
   let contents =
     let style =
@@ -248,7 +248,7 @@ let component
   let suggestion_list =
     match%sub model with
     | { active = false; _ } -> return `Idle
-    | { filtered = [::]; active = true; _ } ->
+    | { filtered; active = true; _ } when Iarray.is_empty filtered ->
       let%arr no_matching_suggestions in
       (match no_matching_suggestions with
        | Vdom.Node.None -> `Idle

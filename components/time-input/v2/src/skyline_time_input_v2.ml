@@ -475,7 +475,7 @@ let view_with_error
   view, error
 ;;
 
-let create_spinbuttons (type s) (format : s Format.gadt) (local_ graph) : s Bonsai.t =
+let create_spinbuttons (type s) (format : s Format.gadt) (graph) : s Bonsai.t =
   match format with
   | HH_MM ->
     let hh = Segmented_input.Segment_spinbutton.create hh_config graph in
@@ -580,7 +580,7 @@ module Controller = struct
   let format (T { format; _ }) = Format.of_gadt format
   let value (T { segmented_state; _ }) = segmented_state.value
 
-  let create_with_gadt (type s) (format : s Format.gadt) ?state (local_ graph)
+  let create_with_gadt (type s) (format : s Format.gadt) ?state (graph)
     : t Bonsai.t
     =
     let spinbuttons = create_spinbuttons format graph in
@@ -598,7 +598,7 @@ module Controller = struct
     T { format; segmented_state; id }
   ;;
 
-  let create ?(format = Format.HH_MM) ?state (local_ graph) =
+  let create ?(format = Format.HH_MM) ?state (graph) =
     let (Format.T gadt) = Format.to_packed format in
     create_with_gadt gadt ?state graph
   ;;

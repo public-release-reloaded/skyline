@@ -55,7 +55,7 @@ module Storage = struct
     | Session_storage -> Dom_html.window##.sessionStorage |> Js.Optdef.to_option
   ;;
 
-  let reader (type a) ~(here : [%call_pos]) (module M : Sexpable with type t = a)
+  let reader (type a) ~(here : Source_code_position.t) (module M : Sexpable with type t = a)
     : t -> string -> a option
     =
     let open Js_of_ocaml in
@@ -85,7 +85,7 @@ module type S = sig
   type t [@@deriving sexp, equal]
 end
 
-let listen_for_events ~storage ~unique_id ~on_event ~here (local_ graph) =
+let listen_for_events ~storage ~unique_id ~on_event ~here (graph) =
   let open Js_of_ocaml in
   let matches_storage =
     let%arr storage in
@@ -101,7 +101,7 @@ let listen_for_events ~storage ~unique_id ~on_event ~here (local_ graph) =
          (match try_parse_sexp ~here ~unique_id (Js.to_string evt##.newValue) with
           | Some parsed_m ->
             Effect.Expert.handle evt (on_event parsed_m) ~on_exn:(fun exn ->
-              Exn.reraise exn "Unhandled exception raised in effect")
+              Exn.reraise exn "Unhandled exception raised in effect_")
           | None -> ())
        | _ -> ());
       Js.bool true
@@ -140,10 +140,10 @@ let listen_for_events ~storage ~unique_id ~on_event ~here (local_ graph) =
     graph
 ;;
 
-let updated_value ~(here : [%call_pos]) input (local_ graph)
+let updated_value ~(here : Source_code_position.t) input (graph)
   : (Sexp.t option * (Sexp.t -> unit Effect.t)) Bonsai.t
   =
-  let%sub ~unique_id, ~kind = input in
+  let%sub (unique_id, kind) = input in
   let write_to_storage =
     let%arr kind in
     Storage.of_kind kind |> Storage.writer (module Sexp)
@@ -173,9 +173,9 @@ let updated_value ~(here : [%call_pos]) input (local_ graph)
 
 module Memo = struct
   module Input = struct
-    type t = unique_id:string * kind:Kind.t [@@deriving compare, sexp_of]
+    type t = string * Kind.t [@@deriving compare, sexp_of]
 
-    include functor Comparable.Make_plain
+    include Comparable.Make_plain (struct type nonrec t = t [@@deriving compare, sexp_of] end)
   end
 
   type result = Sexp.t option * (Sexp.t -> unit Effect.t)
@@ -188,7 +188,7 @@ module Memo = struct
     Bonsai.Dynamic_scope.create ~name:"shared_storage" ~fallback:Missing ()
   ;;
 
-  let create (local_ graph) = Bonsai.Memo.create (module Input) ~f:updated_value graph
+  let create (graph) = Bonsai.Memo.create (module Input) ~f:(updated_value ~here:[%here]) graph
 
   (** Util that keeps a frequency map and warns when any key has a frequency >1. *)
   module Missing_warning = struct
@@ -225,7 +225,7 @@ module Memo = struct
   end
 end
 
-let with_storage ~f:inside (local_ graph) =
+let with_storage ~f:inside (graph) =
   let memo = Memo.create graph in
   Bonsai.Dynamic_scope.set
     Memo.shared_storage_dyn_scope
@@ -237,22 +237,22 @@ let with_storage ~f:inside (local_ graph) =
 
 let item
   (type a)
-  ~(here : [%call_pos])
+  ~(here : Source_code_position.t)
   (module M : S with type t = a)
   ?(kind = Kind.Local_storage)
   ~unique_id
-  (local_ graph)
+  (graph)
   =
   let%sub updated_value, set_updated_value =
     let input =
       let%arr unique_id in
-      ~unique_id, ~kind
+      (unique_id, kind)
     in
     match%sub Bonsai.Dynamic_scope.lookup Memo.shared_storage_dyn_scope graph with
     | Missing ->
       (* If the caller didn't use [with_storage], fall back to [Bonsai.scope_model] to get
          the same per-input lifecycle behavior *)
-      let for_each_input (local_ graph) =
+      let for_each_input (graph) =
         (* Warn the user if they've got multiple [item] attempting to read the same key.
            If they are, writes will be unsynchronized. [with_storage] fixes that. *)
         Memo.Missing_warning.track_usages_and_warn
@@ -299,7 +299,7 @@ let item
 module Raw = struct
   let handle
     (type a)
-    ~(here : [%call_pos])
+    ~(here : Source_code_position.t)
     ?(kind = Kind.Local_storage)
     (module M : Sexpable with type t = a)
     =

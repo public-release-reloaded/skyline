@@ -2,7 +2,7 @@ open! Core
 open! Private_skyline_prelude
 
 type 'a t =
-  query_for_suggestions:string Bonsai.t -> local_ Bonsai.graph -> 'a list Bonsai.t
+  query_for_suggestions:string Bonsai.t -> Bonsai.graph -> 'a list Bonsai.t
 
 let fuzzy_filter_and_score ~to_string ~items ~query =
   let fuzzy_query = Fuzzy_search.Query.create (String.strip query) in
@@ -18,7 +18,7 @@ let fuzzy_filter_and_score ~to_string ~items ~query =
 ;;
 
 let create_from_list ~to_search_string ?fallback_items ?max_suggestions items : 'a t =
-  fun ~query_for_suggestions (local_ _graph) ->
+  fun ~query_for_suggestions (_graph) ->
   let filtered =
     let%arr items and query_for_suggestions in
     fuzzy_filter_and_score ~to_string:to_search_string ~items ~query:query_for_suggestions
@@ -47,7 +47,7 @@ let create_from_list ~to_search_string ?fallback_items ?max_suggestions items : 
 ;;
 
 let create_from_rpc ?on_error ~fetch () : 'a t =
-  fun ~query_for_suggestions (local_ graph) ->
+  fun ~query_for_suggestions (graph) ->
   let on_error =
     match on_error with
     | Some on_error -> on_error
@@ -61,7 +61,7 @@ let create_from_rpc ?on_error ~fetch () : 'a t =
         String.equal query_for_suggestions query_for_suggestions'
         && phys_equal fetch fetch')
       ~wait:Time_ns.Span.zero
-      ~effect:
+      ~effect_:
         (Bonsai.return (fun (query, fetch, on_error) ->
            let%bind.Effect result = fetch query in
            let%bind.Effect () =

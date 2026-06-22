@@ -1,3 +1,4 @@
+[@@@warning "-69"]
 open! Core
 open! Private_skyline_prelude
 module Focusable_list = Bonsai_web_focusable_list
@@ -161,7 +162,7 @@ let render_suggestion_items
 ;;
 
 (** The popover open/close state for the typeahead controller. *)
-let open_state ?controlled_state (local_ graph) =
+let open_state ?controlled_state (graph) =
   let is_open, set_open =
     match controlled_state with
     | Some (is_open, set_open) -> is_open, set_open
@@ -254,7 +255,7 @@ module Input_state = struct
     ~close
     ~on_select
     ~(to_string : item -> string)
-    (local_ graph)
+    (graph)
     =
     let selection_ops : (item, selection, on_select_payload) Selection_ops.t =
       match selection_mode with
@@ -325,7 +326,7 @@ module Input_state = struct
     in
     let%sub { selected; input_query; data_query; _ } = state in
     (* Controlled-selection sync, external -> internal only. The reverse direction is
-       manually wired into the effect APIs below. *)
+       manually wired into the effect_ APIs below. *)
     let set_controlled : (selection -> unit Effect.t) Bonsai.t =
       match controlled_state with
       | None -> Bonsai.return (fun (_ : selection) -> Effect.Ignore)
@@ -432,7 +433,7 @@ let component
   ~data:(data_source : item Typeahead_data_source.t)
   ?render_suggestion
   ?render_popover_contents
-  (local_ graph)
+  (graph)
   =
   let render_popover_contents =
     Option.value render_popover_contents ~default:(Bonsai.return Fn.id)
@@ -466,7 +467,7 @@ let component
       ~close
       ~on_select
       ~to_string
-      (local_ graph)
+      (graph)
   in
   let suggestions =
     let items = data_source ~query_for_suggestions:data_query graph in
@@ -760,7 +761,7 @@ let component
       | ArrowLeft ->
         (match on_arrow_left_at_start with
          | None -> Effect.Ignore
-         | Some effect ->
+         | Some effect_ ->
            let cursor_at_start =
              match
                Js_of_ocaml.Js.Opt.(
@@ -773,7 +774,7 @@ let component
             | false -> Effect.Ignore
             | true ->
               evt##preventDefault;
-              effect))
+              effect_))
       | Enter | NumpadEnter ->
         if is_open
         then (

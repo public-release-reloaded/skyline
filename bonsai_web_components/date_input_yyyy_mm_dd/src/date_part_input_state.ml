@@ -61,7 +61,7 @@ module For_testing = struct
   let apply_action = apply_action
 end
 
-let create ~format ~max_value (local_ graph) =
+let create ~format ~max_value (graph) =
   Bonsai.actor
     ~default_model:(initial_state ~format ~max_value)
     ~recv:(fun _ctx model (action : Action.t) ->

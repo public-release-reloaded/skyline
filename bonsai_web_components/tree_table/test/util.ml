@@ -4,7 +4,7 @@ module Incr = Incremental.Make ()
 module Nonempty_string_list = struct
   type t = string Nonempty_list.t [@@deriving quickcheck, sexp, compare, hash]
 
-  include functor Comparable.Make
+  include Comparable.Make (struct type nonrec t = t [@@deriving sexp, compare] end)
 end
 
 type t =

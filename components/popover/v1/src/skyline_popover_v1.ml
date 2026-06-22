@@ -71,8 +71,8 @@ type t =
 let anchor { anchor; _ } = anchor
 let visible { is_open; _ } = is_open
 
-(* [show], [hide], and [toggle] intentionally use state at time of effect construction,
-   not at time of effect execution. This is so that user actions are consistent with the
+(* [show], [hide], and [toggle] intentionally use state at time of effect_ construction,
+   not at time of effect_ execution. This is so that user actions are consistent with the
    UI state at the time of the action happening. The main motivating example is:
 
    - There is a button _outside_ of the popover, which does [~on_click:(open popover)]
@@ -80,7 +80,7 @@ let visible { is_open; _ } = is_open
 
    Now we want the UX to be that clicking on the button closes the popover because:
    - opening does nothing since it's already open
-   - at the same time the click outside triggers a close, which does take effect. *)
+   - at the same time the click outside triggers a close, which does take effect_. *)
 
 let show { is_open; set_is_open; _ } =
   if not is_open then set_is_open true else Effect.Ignore
@@ -102,7 +102,7 @@ let component
   ?(width = return Width.Content)
   ?padding
   contents
-  (local_ graph)
+  (graph)
   =
   let is_open, set_is_open =
     match state with

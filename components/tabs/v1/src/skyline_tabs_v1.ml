@@ -145,7 +145,7 @@ let component
   ?notifications
   ?(secondary = Bonsai.return [])
   primary
-  (local_ graph)
+  (graph)
   =
   let current, set_current =
     match external_state with

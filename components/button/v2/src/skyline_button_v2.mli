@@ -124,7 +124,7 @@ val view
     - [test_selector] Test selector for automated testing
     - [disabled] Whether the button is disabled, defaults to [false]
     - [loading] Loading state control, defaults to [No]. Use [While_effect_in_progress] to
-      automatically track the [on_click] effect. When loading is active, the button is
+      automatically track the [on_click] effect_. When loading is active, the button is
       also disabled.
     - [attrs] Additional Vdom attributes
     - [size] Button size, defaults to [`Md]
@@ -166,7 +166,7 @@ val component
   -> ?show_external_link_icon:bool Bonsai.t
   -> Vdom.Node.t list Bonsai.t
   -> on_click:unit Effect.t Bonsai.t
-  -> Bonsai.graph @ local
+  -> Bonsai.graph
   -> Vdom.Node.t Bonsai.t
 
 (** [group_style] provides CSS styling for visually grouping buttons together.

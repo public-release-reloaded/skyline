@@ -3,7 +3,7 @@ open! Bonsai.Let_syntax
 
 type t = in_flight:int * action:(int -> unit Bonsai.Effect.t)
 
-let component (local_ graph) =
+let component (graph) =
   let in_flight, action =
     Bonsai.state_machine
       graph
@@ -16,9 +16,9 @@ let component (local_ graph) =
   ~in_flight, ~action
 ;;
 
-let handle ((~action, ..) : t) effect =
+let handle ((~action, ..) : t) effect_ =
   let%bind.Bonsai.Effect () = action 1 in
-  let%bind.Bonsai.Effect result = effect in
+  let%bind.Bonsai.Effect result = effect_ in
   let%bind.Bonsai.Effect () = action (-1) in
   Bonsai.Effect.return result
 ;;

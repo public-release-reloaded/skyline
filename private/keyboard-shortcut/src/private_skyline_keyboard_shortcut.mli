@@ -76,18 +76,18 @@ end
 
 val install_listener
   :  mode:[ `Local | `Global ]
-  -> (Bonsai.graph @ local -> Vdom.Node.t Bonsai.t)
-  -> Bonsai.graph @ local
+  -> (Bonsai.graph -> Vdom.Node.t Bonsai.t)
+  -> Bonsai.graph
   -> Vdom.Node.t Bonsai.t
 
 val install_manual_listener
-  :  (Bonsai.graph @ local -> 'a Bonsai.t)
-  -> Bonsai.graph @ local
+  :  (Bonsai.graph -> 'a Bonsai.t)
+  -> Bonsai.graph
   -> (Modifier.t list * Key.t -> unit Effect.t) Bonsai.t * 'a Bonsai.t
 
 val register_shortcut
-  :  effect:unit Effect.t Bonsai.t
+  :  effect_:unit Effect.t Bonsai.t
   -> modifier:[ `Any | `None | Modifier.t ] Bonsai.t
   -> key:Key.t Bonsai.t
-  -> local_ Bonsai.graph
+  -> Bonsai.graph
   -> Modifier_status.t Bonsai.t

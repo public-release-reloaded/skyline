@@ -144,7 +144,7 @@ let style_config =
   }
 ;;
 
-let component ~logic ~content (local_ graph) =
+let component ~logic ~content (graph) =
   Bonsai_web_panel.component
     ~style_config:(Bonsai.return style_config)
     ~logic

@@ -66,7 +66,7 @@ let component
   ?restore_focus_on_close
   content
   ~close
-  (local_ graph)
+  (graph)
   =
   let close_on_click_outside = close_on_click_outside_toplayer close_on_click_outside in
   let autoclose =
@@ -100,7 +100,7 @@ let component
     graph
 ;;
 
-let effect
+let effect_
   ?state
   ?position
   ?padding
@@ -231,7 +231,7 @@ type confirm_model =
   ; message : string
   }
 
-let confirm (local_ graph) =
+let confirm (graph) =
   let state, action =
     let drop_and_fill (model : confirm_model list) ~with_ =
       match model with
@@ -261,7 +261,7 @@ let confirm (local_ graph) =
     ~position:(return Position.Center)
     ~is_open:open_state
     ~close:cancel
-    ~content:(fun input (local_ graph) ->
+    ~content:(fun input (graph) ->
       let%sub { intent; title; message; confirm_label; cancel_label; _ } = input in
       let%arr confirm =
         Skyline_button_v1.regular

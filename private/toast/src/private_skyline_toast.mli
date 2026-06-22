@@ -6,7 +6,7 @@ type 'a action =
 
 val component
   :  'a Bonsai.t
-  -> Bonsai.graph @ local
+  -> Bonsai.graph
   -> 'a Bonsai.t * ('a action -> unit Bonsai.Effect.t) Bonsai.t
 
 val position

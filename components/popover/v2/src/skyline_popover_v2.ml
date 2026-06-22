@@ -41,7 +41,7 @@ let component'
   ?(close_on_click_outside = return true)
   ?state
   contents
-  (local_ graph)
+  (graph)
   =
   let is_open, set_is_open =
     match state with
@@ -124,7 +124,7 @@ let component
   ?close_on_click_outside
   ?state
   contents
-  (local_ graph)
+  (graph)
   =
   component'
     ?position

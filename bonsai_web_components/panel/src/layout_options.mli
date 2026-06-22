@@ -21,8 +21,8 @@ val component
   -> ?open_config_editor:
        (update:('a -> unit Effect.t) Bonsai.t
         -> 'a Bonsai.t
-        -> local_ Bonsai.graph
+        -> Bonsai.graph
         -> unit Effect.t Bonsai.t)
   -> logic:'a Logic.t Bonsai.t
-  -> local_ Bonsai.graph
+  -> Bonsai.graph
   -> N.t Bonsai.t

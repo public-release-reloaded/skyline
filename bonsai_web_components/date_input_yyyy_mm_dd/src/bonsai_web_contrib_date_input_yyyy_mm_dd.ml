@@ -11,7 +11,7 @@ let update_parts_from_date date ~set_yyyy ~set_mm ~set_dd =
     Effect.all_unit [ set_yyyy (part 0); set_mm (part 1); set_dd (part 2) ]
 ;;
 
-let focus ?name_for_testing (local_ graph) =
+let focus ?name_for_testing (graph) =
   let%sub { focus; attr; blur = _ } = Effect.Focus.on_effect ?name_for_testing () graph in
   focus, attr
 ;;
@@ -84,7 +84,7 @@ module State = struct
     | _, _, _ -> true
   ;;
 
-  let create ?state (local_ graph) =
+  let create ?state (graph) =
     let value, set_value =
       match state with
       | Some state -> state
@@ -218,16 +218,16 @@ module Content = struct
         if disabled
         then []
         else (
-          let ignore_result effect =
-            let%bind.Effect _ = effect in
+          let ignore_result effect_ =
+            let%bind.Effect _ = effect_ in
             Effect.Ignore
           in
           let on_key_down event =
-            let with_stop_propagation effect =
+            let with_stop_propagation effect_ =
               let event = Browser_extra.Coercion.of_jsoo_event event in
               event##preventDefault;
               event##stopPropagation;
-              effect |> ignore_result
+              effect_ |> ignore_result
             in
             match Vdom_keyboard.Keyboard_event.Keyboard_code.of_event event with
             | Backspace | Delete ->

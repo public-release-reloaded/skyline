@@ -42,7 +42,7 @@ module State : sig
         internal state is created automatically. *)
   val create
     :  ?state:Date.t option Bonsai.t * (Date.t option -> unit Effect.t) Bonsai.t
-    -> Bonsai.graph @ local
+    -> Bonsai.graph
     -> t Bonsai.t
 end
 

@@ -156,7 +156,7 @@ module Close_button : sig
       This means that this button can be added at the end of the modal to keep the vdom
       ordering of having the close button at the end.
 
-      - [close] should be passed an effect that closes the dialog. *)
+      - [close] should be passed an effect_ that closes the dialog. *)
   val content
     :  ?test_selector:Bonsai.Test_selector.t
     -> ?attrs:Vdom.Attr.t list

@@ -50,7 +50,7 @@ type 'a t = private
     Parameters:
     - Positional arg is a list of options (tabs) that are selectable
     - [equal] - is the equality function for the tab type
-    - [state] - is the currently selected tab and tab setter effect
+    - [state] - is the currently selected tab and tab setter effect_
     - [label] - maps the tab type to a Vdom node
     - [?test_selectors] - for testing hooks
     - [?attrs] - additional attrs for the container
@@ -106,7 +106,7 @@ val component
   -> equal:('a -> 'a -> bool)
   -> items:'a Nonempty_list.t Bonsai.t
   -> label:('a -> Vdom.Node.t) Bonsai.t
-  -> local_ Bonsai.graph
+  -> Bonsai.graph
   -> 'a t Bonsai.t
 
 module For_docs : sig

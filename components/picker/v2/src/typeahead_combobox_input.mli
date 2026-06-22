@@ -52,7 +52,7 @@ open! Bonsai_web
       dismissable chips.
     - [on_backspace] fires when the user presses Backspace with an empty input. It
       replaces the built-in "remove the rightmost chip" behavior, which can be surprising
-      when selected items aren't rendered as individual chips. The effect only fires on an
+      when selected items aren't rendered as individual chips. The effect_ only fires on an
       empty input — typing and deleting text works as normal.
 
     This constraint is enforced by the types. *)

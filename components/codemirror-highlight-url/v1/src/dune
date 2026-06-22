@@ -2,5 +2,6 @@
  (name skyline_codemirror_url_v1)
  (public_name skyline.codemirror_url_v1)
  (libraries bonsai_web_components.codemirror gen_js_api js_of_ocaml)
+ (flags (:standard -w -32))
  (preprocess
   (pps ppx_jane)))

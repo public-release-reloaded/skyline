@@ -12,37 +12,37 @@ build: [
 ]
 depends: [
   "ocaml" {>= "5.5.0"}
-  "am_running_how_js"
-  "async_kernel"
-  "base"
-  "bonsai"
-  "bonsai_web"
-  "bonsai_web_components"
-  "bonsai_web_test"
-  "browser"
-  "core"
-  "core_kernel"
-  "expect_test_helpers_base"
-  "expectable"
-  "fuzzy_match"
-  "incr_map"
-  "incremental"
-  "patdiff"
-  "ppx_bin_and_sexp_digest"
-  "ppx_css"
-  "ppx_delta_types"
-  "ppx_here"
-  "ppx_html"
-  "ppx_jane"
-  "ppx_loc"
-  "ppx_pattern_bind"
-  "ppx_quick_test"
-  "ppx_stable_witness"
-  "ppx_with"
-  "textutils"
-  "toplayer"
-  "virtual_dom"
-  "dune"                     {>= "3.17.0"}
+  "am_running_how_js" {>= "v0.18~" & < "v0.19~"}
+  "async_kernel" {>= "v0.18~" & < "v0.19~"}
+  "base" {>= "v0.18~" & < "v0.19~"}
+  "bonsai" {>= "v0.18~" & < "v0.19~"}
+  "bonsai_web" {>= "v0.18~" & < "v0.19~"}
+  "bonsai_web_components" {>= "v0.18~" & < "v0.19~"}
+  "bonsai_web_test" {>= "v0.18~" & < "v0.19~"}
+  "browser" {>= "v0.18~" & < "v0.19~"}
+  "core" {>= "v0.18~" & < "v0.19~"}
+  "core_kernel" {>= "v0.18~" & < "v0.19~"}
+  "expect_test_helpers_base" {>= "v0.18~" & < "v0.19~"}
+  "expectable" {>= "v0.18~" & < "v0.19~"}
+  "fuzzy_match" {>= "v0.18~" & < "v0.19~"}
+  "incr_map" {>= "v0.18~" & < "v0.19~"}
+  "incremental" {>= "v0.18~" & < "v0.19~"}
+  "patdiff" {>= "v0.18~" & < "v0.19~"}
+  "ppx_bin_and_sexp_digest" {>= "v0.18~" & < "v0.19~"}
+  "ppx_css" {>= "v0.18~" & < "v0.19~"}
+  "ppx_delta_types" {>= "v0.18~" & < "v0.19~"}
+  "ppx_here" {>= "v0.18~" & < "v0.19~"}
+  "ppx_html" {>= "v0.18~" & < "v0.19~"}
+  "ppx_jane" {>= "v0.18~" & < "v0.19~"}
+  "ppx_loc" {>= "v0.18~" & < "v0.19~"}
+  "ppx_pattern_bind" {>= "v0.18~" & < "v0.19~"}
+  "ppx_quick_test" {>= "v0.18~" & < "v0.19~"}
+  "ppx_stable_witness" {>= "v0.18~" & < "v0.19~"}
+  "ppx_with" {>= "v0.18~" & < "v0.19~"}
+  "textutils" {>= "v0.18~" & < "v0.19~"}
+  "toplayer" {>= "v0.18~" & < "v0.19~"}
+  "virtual_dom" {>= "v0.18~" & < "v0.19~"}
+  "dune" {>= "3.17.0"}
   "gen_js_api" {>= "1.1.7"}
   "js_of_ocaml" {>= "6.3.0"}
   "js_of_ocaml-ppx" {>= "6.3.0"}

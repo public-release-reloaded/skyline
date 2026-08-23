@@ -83,7 +83,7 @@ let component
     ~equal_input:Input.equal
     (Bonsai.Edge.Poll.Starting.initial Iarray.empty)
     input
-    ~effect:
+    ~effect_:
       (let%arr model and set_model and prev_input and default_items in
        fun ({ query; items } : _ Input.t) ->
          let scored =

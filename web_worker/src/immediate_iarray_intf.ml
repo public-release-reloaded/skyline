@@ -13,9 +13,9 @@ module type S = sig
 
       You can always convert back to an iarray if needed, but direct access with
       [unsafe_get] will avoid making copies to the heap. *)
-  type ('elt : immediate) t
+  type 'elt t
 
-  type ('elt : immediate) elt
+  type 'elt elt
 
   val length : _ t -> int
   val unsafe_get : 'elt t -> int -> 'elt elt
@@ -39,7 +39,7 @@ end
 module type Immediate_iarray = sig
   module type S = S
 
-  type ('elt : immediate) t [@@deriving sexp_of]
+  type 'elt t [@@deriving sexp_of]
 
   include S with type 'elt elt := 'elt and type 'elt t := 'elt t
 end

@@ -223,9 +223,9 @@ module Content = struct
   ;;
 
   (** - [disabled] whether interactivity is disabled
-      - [focus_prev_part] effect to focus the part to the left
-      - [focus_next_part] effect to focus the part to the right
-      - [activate_action] effect to trigger the hidden action element (e.g. a hidden
+      - [focus_prev_part] effect_ to focus the part to the left
+      - [focus_next_part] effect_ to focus the part to the right
+      - [activate_action] effect_ to trigger the hidden action element (e.g. a hidden
         <input type="date">) *)
   let render ~disabled ~focus_prev_part ~focus_next_part ~activate_action t : Vdom.Node.t =
     match t with
@@ -245,20 +245,20 @@ module Content = struct
         then []
         else (
           let on_key_down event =
-            let with_stop_propagation effect =
+            let with_stop_propagation effect_ =
               let event = Browser_extra.Coercion.of_jsoo_event event in
               event##preventDefault;
               event##stopPropagation;
-              effect |> Effect.ignore_m
+              effect_ |> Effect.ignore_m
             in
             let maybe_jump_to_value = function
               | None -> Effect.Ignore
               | Some v ->
-                let effect =
+                let effect_ =
                   let%bind.Effect _ = apply_action (Set_value (fun _ -> Some v)) in
                   apply_action Start_editing
                 in
-                effect |> Effect.ignore_m
+                effect_ |> Effect.ignore_m
             in
             match Vdom_keyboard.Keyboard_event.Keyboard_code.of_event event with
             | Backspace | Delete ->
@@ -268,18 +268,18 @@ module Content = struct
                  apply_action (Set_value (fun _ -> None)) |> with_stop_propagation)
             | ArrowUp ->
               let new_value = config.jump_one_up seg_state.value in
-              let effect =
+              let effect_ =
                 let%bind.Effect _ = apply_action (Set_value (fun _ -> Some new_value)) in
                 apply_action Start_editing
               in
-              effect |> with_stop_propagation
+              effect_ |> with_stop_propagation
             | ArrowDown ->
               let new_value = config.jump_one_down seg_state.value in
-              let effect =
+              let effect_ =
                 let%bind.Effect _ = apply_action (Set_value (fun _ -> Some new_value)) in
                 apply_action Start_editing
               in
-              effect |> with_stop_propagation
+              effect_ |> with_stop_propagation
             | ArrowRight -> focus_next_part |> with_stop_propagation
             | ArrowLeft -> focus_prev_part |> with_stop_propagation
             | PageUp ->
@@ -421,7 +421,7 @@ let view
     children
     |> List.mapi ~f:(fun idx child ->
       let focuses_before, focuses_after =
-        let #(focuses_before, focuses) = List.split_n focuses idx in
+        let (focuses_before, focuses) = List.split_n focuses idx in
         let focuses_after = List.drop focuses 1 in
         ( focuses_before |> List.filter_map ~f:Fn.id
         , focuses_after |> List.filter_map ~f:Fn.id )

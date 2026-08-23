@@ -381,7 +381,7 @@ let view ?test_selector ?(attrs = []) ?(disabled = false) ~(state : State.t) chi
     children
     |> List.mapi ~f:(fun idx child ->
       let focuses_before, focuses_after =
-        let #(focuses_before, focuses) = List.split_n focuses idx in
+        let (focuses_before, focuses) = List.split_n focuses idx in
         let focuses_after = List.drop focuses 1 in
         ( focuses_before |> List.filter_map ~f:Fn.id
         , focuses_after |> List.filter_map ~f:Fn.id )

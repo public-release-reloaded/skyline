@@ -10,7 +10,7 @@ module Scored_index = struct
   [@@deriving compare, fields ~getters]
 
   let of_iarray x =
-    Iarray.mapi x ~f:(stack_ fun original_index item ->
+    Iarray.mapi x ~f:(fun original_index item ->
       { original_index; item; score = 1 })
     [@nontail]
   ;;
@@ -79,7 +79,7 @@ let handle_message t (message : To_worker.message) =
   t.prev_indices <- This all_indices;
   let limited_indices =
     let len = Or_null.fold t.max_results ~f:Int.min ~init:(Iarray.length all_indices) in
-    Indices.init len ~f:(stack_ fun i -> (Iarray.unsafe_get all_indices i).original_index)
+    Indices.init len ~f:(fun i -> (Iarray.unsafe_get all_indices i).original_index)
   in
   t.post_message (Search_complete { generation; indices = limited_indices })
 ;;

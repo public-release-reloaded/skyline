@@ -2,12 +2,12 @@ open! Core
 open! Js_of_ocaml
 include Immediate_iarray_intf
 
-type ('a : immediate) t = Typed_array.int32Array Js.t
+type 'a t = Typed_array.int32Array Js.t
 
 let transferrable_buffer (t : _ t) = t##.buffer
 let length t = t##.length
 
-let unsafe_get (type a : immediate) (t : a t) i : a =
+let unsafe_get (type a) (t : a t) i : a =
   let elt = Typed_array.unsafe_get t i in
   (* [Int32.t->int] conversion cannot raise here:
      - If we're running under javascript then this just cannot raise ever; js_of_ocaml
@@ -22,7 +22,7 @@ let unsafe_get (type a : immediate) (t : a t) i : a =
   (Obj.magic elt : a)
 ;;
 
-let to_iarray (type a : immediate) (t : a t) ~f =
+let to_iarray (type a) (t : a t) ~f =
   let len = length t in
   if len = 0
   then Iarray.empty
@@ -34,7 +34,7 @@ let to_iarray (type a : immediate) (t : a t) ~f =
     Iarray.unsafe_of_array__promise_no_mutation dst)
 ;;
 
-let init (type a : immediate) len ~(f : (int -> a)) : a t =
+let init (type a) len ~(f : (int -> a)) : a t =
   let dst = new%js Typed_array.int32Array len in
   for i = 0 to len - 1 do
     let elt : a = f i in
@@ -48,14 +48,14 @@ let init (type a : immediate) len ~(f : (int -> a)) : a t =
   dst
 ;;
 
-let of_iarray (type a : immediate) (indices : a iarray) : a t =
+let of_iarray (type a) (indices : a iarray) : a t =
   let len = Iarray.length indices in
-  init len ~f:(stack_ fun i ->
+  init len ~f:(fun i ->
     let a : a = (Iarray.unsafe_get indices i : a) in
     a)
   [@nontail]
 ;;
 
-let sexp_of_t (type a : immediate) sexp_of_a (t : a t) : Sexp.t =
+let sexp_of_t (type a) sexp_of_a (t : a t) : Sexp.t =
   to_iarray t ~f:Fn.id |> [%sexp_of: a iarray]
 ;;

@@ -56,8 +56,8 @@ let component
   ~items
   ~query_for_suggestions
   ~to_search_string
-  ~(to_iarray : 'out. collection -> f:(elt -> 'out) @ local -> 'out iarray)
-  (graph @ local)
+  ~(to_iarray : 'out. collection -> f:(elt -> 'out) -> 'out iarray)
+  (graph)
   =
   let query = trim_query query_for_suggestions in
   let model, set_model =

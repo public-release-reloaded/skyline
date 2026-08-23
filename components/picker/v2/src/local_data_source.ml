@@ -10,14 +10,14 @@ type 'a t =
 let create
   (type collection elt)
   ~length
-  ~(to_iarray_map : 'out. collection -> f:(elt -> 'out) @ local -> 'out iarray)
+  ~(to_iarray_map : 'out. collection -> f:(elt -> 'out) -> 'out iarray)
   ~is_iarray
   ~(items : collection Bonsai.t)
   ~to_search_string
   ~query_for_suggestions
   ~max_suggestions
   ~worker_threshold
-  (graph @ local)
+  (graph)
   : elt t
   =
   let use_worker =
@@ -36,7 +36,7 @@ let create
            ~to_iarray:to_iarray_map
            graph
        | true ->
-         Bonsai.delay graph ~f:(fun (graph @ local) ->
+         Bonsai.delay graph ~f:(fun (graph) ->
            let items : elt iarray Bonsai.t =
              match is_iarray with
              | Some (T : (collection, elt iarray) Type_equal.t) -> items
@@ -59,7 +59,7 @@ let of_iarray
   ~query_for_suggestions
   ~max_suggestions
   ~worker_threshold
-  (graph @ local)
+  (graph)
   : 'a t
   =
   create
@@ -80,7 +80,7 @@ let of_list
   ~query_for_suggestions
   ~max_suggestions
   ~worker_threshold
-  (graph @ local)
+  (graph)
   : 'a t
   =
   create
@@ -98,7 +98,7 @@ let of_list
 let merge_with_fallback
   { filtered; query_for_suggestions; max_suggestions }
   ~fallback_items
-  (_ : Bonsai.graph @ local)
+  (_ : Bonsai.graph)
   =
   let fallback_items =
     match fallback_items with

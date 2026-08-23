@@ -14,7 +14,7 @@ let create_from_iarray
   items
   : 'a t
   =
-  fun ~query_for_suggestions (local_ graph) ->
+  fun ~query_for_suggestions (graph) ->
   let filtered =
     Local_data_source.of_iarray
       ~items
@@ -35,7 +35,7 @@ let create_from_list
   items
   : 'a t
   =
-  fun ~query_for_suggestions (local_ graph) ->
+  fun ~query_for_suggestions (graph) ->
   let filtered =
     Local_data_source.of_list
       ~items
@@ -49,7 +49,7 @@ let create_from_list
 ;;
 
 let create_from_rpc ?on_error ~fetch () : 'a t =
-  fun ~query_for_suggestions (local_ graph) ->
+  fun ~query_for_suggestions (graph) ->
   let on_error =
     match on_error with
     | Some on_error -> on_error

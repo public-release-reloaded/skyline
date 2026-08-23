@@ -35,7 +35,7 @@ module Controller = struct
     }
   [@@deriving fields ~getters]
 
-  let component ?(close_on_click_outside = return true) ?state (local_ graph) =
+  let component ?(close_on_click_outside = return true) ?state (graph) =
     (* [Bonsai_web_toplayer.Popover.*] does this too: mounting the toplayer root early
        avoids an expensive whole-document style recalculation when the first popover
        opens. *)

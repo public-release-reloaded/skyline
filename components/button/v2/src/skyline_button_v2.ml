@@ -18,7 +18,7 @@ module Loading = struct
       ; handle : 'a. 'a Effect.t -> 'a Effect.t
       }
 
-    let component (local_ graph) =
+    let component (graph) =
       let in_flight_count, update_in_flight_count = Bonsai.state' 0 graph in
       let%arr in_flight_count and update_in_flight_count in
       let handle effect_ =
@@ -546,7 +546,7 @@ module Copy = struct
   module State = struct
     type t = Bonsai_web_clipboard.With_status.t
 
-    let component ~text (local_ graph) =
+    let component ~text (graph) =
       Bonsai_web_clipboard.With_status.copy_text text graph
     ;;
   end

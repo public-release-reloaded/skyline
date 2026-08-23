@@ -53,7 +53,7 @@ module Segment_state = struct
       { value = Some new_value; state = `Something_typed }
   ;;
 
-  let create ~width (local_ graph) =
+  let create ~width (graph) =
     Bonsai.actor
       ~default_model:initial_state
       ~recv:(fun _ctx model (action : Action.t) ->
@@ -192,7 +192,7 @@ module Segment_spinbutton = struct
     [%message "" ~label:(t.config.label : string) ~segment:(t.state : Segment_state.t)]
   ;;
 
-  let create (config : Config.t) (local_ graph) =
+  let create (config : Config.t) (graph) =
     let state, apply_action = Segment_state.create ~width:config.width graph in
     let%sub { focus; attr = focus_attr; blur = _ } =
       Effect.Focus.on_effect ~name_for_testing:config.label () graph
@@ -468,7 +468,7 @@ module State = struct
     }
   [@@deriving sexp_of]
 
-  let create ~spinbuttons ~parse ~unparse ~equal ?state (local_ graph) =
+  let create ~spinbuttons ~parse ~unparse ~equal ?state (graph) =
     let external_value, external_set =
       Option.value_or_thunk state ~default:(fun () -> Bonsai.state_opt graph)
     in

@@ -34,7 +34,7 @@ let to_iarray (type a : immediate) (t : a t) ~f =
     Iarray.unsafe_of_array__promise_no_mutation dst)
 ;;
 
-let init (type a : immediate) len ~(f : (int -> a) @ local) : a t =
+let init (type a : immediate) len ~(f : (int -> a)) : a t =
   let dst = new%js Typed_array.int32Array len in
   for i = 0 to len - 1 do
     let elt : a = f i in
@@ -48,7 +48,7 @@ let init (type a : immediate) len ~(f : (int -> a) @ local) : a t =
   dst
 ;;
 
-let of_iarray (type a : immediate) (indices : a iarray @ local) : a t =
+let of_iarray (type a : immediate) (indices : a iarray) : a t =
   let len = Iarray.length indices in
   init len ~f:(stack_ fun i ->
     let a : a = (Iarray.unsafe_get indices i : a) in

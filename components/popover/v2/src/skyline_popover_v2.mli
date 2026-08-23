@@ -23,7 +23,7 @@ open! Bonsai_web
 
     {[
       Skyline_popover_v2.component
-        (fun ~hide:_ (Bonsai.local_ _graph) ->
+        (fun ~hide:_ (Bonsai._graph) ->
             Bonsai.return
               %{%html|
                 <div style="text-align: center">
@@ -88,7 +88,7 @@ module Controller : sig
   val component
     :  ?close_on_click_outside:bool Bonsai.t
     -> ?state:bool Bonsai.t * (bool -> unit Effect.t) Bonsai.t
-    -> Bonsai.graph @ local
+    -> Bonsai.graph
     -> t Bonsai.t
 
   val is_open : t -> bool

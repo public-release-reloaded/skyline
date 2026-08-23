@@ -4,7 +4,7 @@ open Bonsai.Let_syntax
 open Bonsai_garden_docs_common
 module Focusable_list = Bonsai_web_focusable_list
 
-let component (graph @ local) =
+let component (graph) =
   let%demo_md docs =
     [ `Markdown
         {|

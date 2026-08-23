@@ -103,7 +103,7 @@ let install
   | vdom -> Vdom.Node.div ~attrs:[ set_globals ] [ vdom ]
 ;;
 
-let infer_theme_from_system (local_ graph) =
+let infer_theme_from_system (graph) =
   match%arr Skyline_media_query_v1.matches "(prefers-color-scheme: dark)" graph with
   | true -> Skyline_theme_v1.Style.Dark
   | false -> Light

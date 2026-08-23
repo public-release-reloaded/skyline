@@ -19,7 +19,7 @@ val component
 (** [columns] renders [views] as evenly-sized, resizable, side-by-side columns.
 
     If you need control over sizing, titles, or other features, use [component] instead. *)
-val columns : Vdom.Node.t list Bonsai.t -> local_ Bonsai.graph -> Vdom.Node.t Bonsai.t
+val columns : Vdom.Node.t list Bonsai.t -> Bonsai.graph -> Vdom.Node.t Bonsai.t
 
 (** [rows] is like [columns], but renders [views] as stacked rows. *)
-val rows : Vdom.Node.t list Bonsai.t -> local_ Bonsai.graph -> Vdom.Node.t Bonsai.t
+val rows : Vdom.Node.t list Bonsai.t -> Bonsai.graph -> Vdom.Node.t Bonsai.t

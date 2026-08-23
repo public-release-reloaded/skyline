@@ -12,5 +12,5 @@ val component
   -> max_suggestions:int option
   -> query_for_suggestions:string Bonsai.t
   -> to_search_string:('a -> string)
-  -> Bonsai.graph @ local
+  -> Bonsai.graph
   -> 'a iarray Bonsai.t

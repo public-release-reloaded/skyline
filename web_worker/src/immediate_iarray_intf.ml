@@ -21,12 +21,12 @@ module type S = sig
   val unsafe_get : 'elt t -> int -> 'elt elt
 
   (** [t == (to_iarray t ~f:Fn.id |> of_iarray)] *)
-  val to_iarray : 'elt t -> f:('elt elt -> 'out) @ local -> 'out iarray
+  val to_iarray : 'elt t -> f:('elt elt -> 'out) -> 'out iarray
 
   (** [iarray == (of_iarray iarray |> to_iarray ~f:Fn.id)] *)
-  val of_iarray : 'elt elt iarray @ local -> 'elt t
+  val of_iarray : 'elt elt iarray -> 'elt t
 
-  val init : int -> f:(int -> 'elt elt) @ local -> 'elt t
+  val init : int -> f:(int -> 'elt elt) -> 'elt t
 
   (** For use with [With_transfer]. Do not use this to bypass the intended immutability of
       the array.

@@ -22,7 +22,7 @@ val install
   -> (Bonsai.graph -> Vdom.Node.t Bonsai.t)
 
 (** Provides the theme that best matches the user's browser settings. *)
-val infer_theme_from_system : local_ Bonsai.graph -> Skyline_theme_v1.Style.t Bonsai.t
+val infer_theme_from_system : Bonsai.graph -> Skyline_theme_v1.Style.t Bonsai.t
 
 (** The currently installed Skyline theme. *)
 val theme : Bonsai.graph -> Skyline_theme_v1.Style.t Bonsai.t

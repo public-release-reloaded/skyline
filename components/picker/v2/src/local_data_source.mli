@@ -14,7 +14,7 @@ type ('a, 'collection) creator :=
   -> query_for_suggestions:string Bonsai.t
   -> max_suggestions:int option
   -> worker_threshold:int
-  -> Bonsai.graph @ local
+  -> Bonsai.graph
   -> 'a t
 
 val of_iarray : ('a, 'a iarray) creator
@@ -23,5 +23,5 @@ val of_list : ('a, 'a list) creator
 val merge_with_fallback
   :  'a t
   -> fallback_items:(query:string -> 'a list) Bonsai.t option
-  -> Bonsai.graph @ local
+  -> Bonsai.graph
   -> 'a list Bonsai.t

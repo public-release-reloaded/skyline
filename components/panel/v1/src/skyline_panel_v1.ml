@@ -153,7 +153,7 @@ let component ~logic ~content (graph) =
     graph
 ;;
 
-let stack ~create_stack views (local_ graph) =
+let stack ~create_stack views (graph) =
   let config =
     let%arr views in
     let size =
@@ -167,7 +167,7 @@ let stack ~create_stack views (local_ graph) =
     |> create_stack
   in
   let logic = Logic.create ~equal:[%equal: int] ~sexp_of:[%sexp_of: int] ~config graph in
-  let content idx (_graph @ local) =
+  let content idx (_graph) =
     let%arr idx and views in
     List.nth views idx |> Option.value ~default:Vdom.Node.none
   in

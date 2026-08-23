@@ -131,7 +131,7 @@ module Backend = struct
          ~embedded_javascript_blob:Embedded_strings.For_worker_filter.worker_blob_js)
   ;;
 
-  let create_web_worker ~inject (_ : Bonsai.graph @ local) : t Bonsai.t =
+  let create_web_worker ~inject (_ : Bonsai.graph) : t Bonsai.t =
     let%arr on_message =
       (* [inject] doesn't ever actually change, so we're only creating a single worker,
          but using [let%arr inject] rather than an [on_change] hook means we don't
@@ -152,7 +152,7 @@ module Backend = struct
   ;;
 
   module For_jsdom_testing = struct
-    let create ~inject (graph @ local) : t Bonsai.t =
+    let create ~inject (graph) : t Bonsai.t =
       (* Web workers require browser APIs ([new Worker(url)]) that jsdom does not
          implement, so restrict the worker path to real browsers. Instead we simulate a
          web worker by running the same logic in the main context with an intentional
@@ -169,7 +169,7 @@ module Backend = struct
     ;;
   end
 
-  let create ~inject (graph @ local) : t Bonsai.t =
+  let create ~inject (graph) : t Bonsai.t =
     match Am_running_how_js.am_in_browser Am_running_how_js.am_running_how with
     | false -> For_jsdom_testing.create ~inject graph
     | true -> create_web_worker ~inject graph
@@ -196,7 +196,7 @@ let component
   ~max_suggestions
   ~query_for_suggestions
   ~to_search_string
-  (graph @ local)
+  (graph)
   =
   let module Action = struct
     type 'a t = (('a[@sexp.phantom]), (item[@sexp.phantom])) Action.t [@@deriving sexp_of]

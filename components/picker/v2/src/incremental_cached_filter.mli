@@ -9,6 +9,6 @@ val component
   :  items:'collection Bonsai.t
   -> query_for_suggestions:string Bonsai.t
   -> to_search_string:('elt -> string)
-  -> to_iarray:('out. 'collection -> f:('elt -> 'out) @ local -> 'out iarray)
-  -> Bonsai.graph @ local
+  -> to_iarray:('out. 'collection -> f:('elt -> 'out) -> 'out iarray)
+  -> Bonsai.graph
   -> 'elt iarray Bonsai.t

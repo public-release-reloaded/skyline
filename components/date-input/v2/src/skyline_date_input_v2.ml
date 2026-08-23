@@ -200,7 +200,7 @@ type yyyy_mm_dd =
   * mm:Segmented_input.Segment_spinbutton.t
   * dd:Segmented_input.Segment_spinbutton.t
 
-let create_spinbuttons ~today (graph @ local) : yyyy_mm_dd Bonsai.t =
+let create_spinbuttons ~today (graph) : yyyy_mm_dd Bonsai.t =
   let yyyy_config : Segmented_input.Segment_spinbutton.Config.t =
     Segmented_input.Segment_spinbutton.Config.make_numeric
       ~placeholder:"YYYY"
@@ -563,7 +563,7 @@ module State = struct
   let create
     ?state
     ?today_for_test:(today = Date.today ~zone:(force Timezone.local))
-    (graph @ local)
+    (graph)
     =
     let spinbuttons = create_spinbuttons ~today graph in
     let id = Bonsai.path_id graph in

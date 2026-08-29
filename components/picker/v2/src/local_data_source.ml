@@ -118,9 +118,9 @@ let merge_with_fallback
       let num_fallback = List.length fallback_items in
       Int.max 0 (Int.min (Iarray.length filtered) (n - num_fallback))
   in
-  let mutable acc = fallback_items in
+  let acc = ref fallback_items in
   for i = num_filtered - 1 downto 0 do
-    acc <- Iarray.unsafe_get filtered i :: acc
+    acc := Iarray.unsafe_get filtered i :: !acc
   done;
-  acc
+  !acc
 ;;

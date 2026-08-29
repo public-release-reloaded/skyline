@@ -6,7 +6,9 @@ module Worker_state = Skyline_picker_v2_typeahead_search_worker_state
 module Generation = struct
   type t = { generation : int } [@@unboxed] [@@deriving compare, sexp_of]
 
-  include functor Comparator.Make
+  include Comparator.Make (struct
+      type nonrec t = t [@@deriving compare, sexp_of]
+    end)
 end
 
 module Input_change_result = struct
@@ -22,14 +24,14 @@ module Input_change_result = struct
 end
 
 module Action = struct
-  type ('a[@sexp.phantom], 'b[@sexp.phantom]) t =
+  type ('a, 'b) t =
     | Input_changed : ('b iarray[@sexp.opaque]) -> ('b Input_change_result.t, 'b) t
     | Search_complete :
         { generation : int
         ; indices : Worker_protocol.Indices.t
         }
         -> (unit, 'b) t
-  [@@deriving sexp_of]
+  [@@sexp.phantom: 'a * 'b] [@@deriving sexp_of]
 
   let of_worker_message : Worker_protocol.From_worker.t -> (unit, 'b) t = function
     | Search_complete { generation; indices } -> Search_complete { generation; indices }
@@ -37,7 +39,7 @@ module Action = struct
 end
 
 module Model = struct
-  type 'a[@sexp.phantom] t =
+  type 'a t =
     { indices : Worker_protocol.Indices.t Map.M(Generation).t
     (** Indexes into [items], ordered by their fuzzy search store. One copy per query
         generation.
@@ -53,7 +55,7 @@ module Model = struct
     ; items : ('a iarray[@sexp.opaque])
     (** [items] is the raw input passed to [Worker_filter.component]. *)
     }
-  [@@deriving sexp_of]
+  [@@sexp.phantom: 'a] [@@deriving sexp_of]
 
   (** Grab the most recent [indices] which refer to the current [items].
 

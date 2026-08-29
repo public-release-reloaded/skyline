@@ -1,5 +1,6 @@
 (library
  (name bonsai_garden_focusable_list_docs)
+ (enabled_if false)
  (libraries bonsai_garden_docs_common bonsai_garden_markdown_render_engine
    bonsai_web bonsai_web_focusable_list core js_of_ocaml virtual_dom)
  (preprocess

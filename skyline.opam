@@ -31,6 +31,7 @@ depends: [
   "ppx_bin_and_sexp_digest" {>= "v0.18~" & < "v0.19~"}
   "ppx_css" {>= "v0.18~" & < "v0.19~"}
   "ppx_delta_types" {>= "v0.18~" & < "v0.19~"}
+  "ppx_embed_file" {>= "v0.18~" & < "v0.19~"}
   "ppx_here" {>= "v0.18~" & < "v0.19~"}
   "ppx_html" {>= "v0.18~" & < "v0.19~"}
   "ppx_jane" {>= "v0.18~" & < "v0.19~"}
